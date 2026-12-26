@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCC1 IUH — Ôn Tập Casio, Luyện 150 Câu & Thi Thử 25 Câu</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX 0.16.11 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .katex { font-size: 1.03em; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; margin: 0.35rem 0; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen font-sans antialiased transition-colors duration-200">
+
+  <!-- STICKY TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm">
+          ∑
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight">
+            TCC1 IUH <span class="text-blue-600 dark:text-blue-400">Master</span>
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Casio fx-580VN X • 150 Câu • Thi Thử 25 Câu</p>
+        </div>
+      </div>
+
+      <!-- 3 Main Tabs -->
+      <nav class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 order-3 md:order-2 w-full md:w-auto overflow-x-auto no-scrollbar">
+        <button id="nav-theory" onclick="switchTab('theory')" class="flex-1 md:flex-none px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all whitespace-nowrap">
+          📘 Ôn Tập + Casio
+        </button>
+        <button id="nav-practice" onclick="switchTab('practice')" class="flex-1 md:flex-none px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all whitespace-nowrap">
+          🎯 Luyện 150 Câu
+        </button>
+        <button id="nav-exam" onclick="switchTab('exam')" class="flex-1 md:flex-none px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all whitespace-nowrap">
+          ⏱️ Thi Thử 25 Câu
+        </button>
+      </nav>
+
+      <!-- Right Stats + Theme -->
+      <div class="flex items-center gap-2 order-2 md:order-3">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs">
+          <span class="text-slate-500 dark:text-slate-400">Đúng:</span>
+          <span id="hdr-solved" class="font-bold text-emerald-600 dark:text-emerald-400">0/150</span>
+          <span class="text-slate-300 dark:text-slate-600">|</span>
+          <span class="text-slate-500 dark:text-slate-400">Max:</span>
+          <span id="hdr-best" class="font-bold text-blue-600 dark:text-blue-400">--</span>
+        </div>
+        <button onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs transition-colors">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-5 pb-20">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: ÔN TẬP TỔNG HỢP + CASIO                            -->
+    <!-- ========================================================= -->
+    <section id="tab-theory" class="space-y-5">
+      <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider mb-1.5">Chuẩn cấu trúc IUH 4 – 5 – 6 – 6 – 4</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Cẩm Nang Công Thức &amp; Casio fx-580VN X Chống Lỗi</h2>
+            <p class="text-xs sm:text-sm text-blue-100 mt-1 max-w-2xl">Đầy đủ từ Phần 0 (chống chết đứng máy) đến Phần 5. Đọc xong là bấm mượt không bao giờ dính Math ERROR.</p>
+          </div>
+          <button onclick="switchTab('practice')" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-white text-blue-700 font-bold text-xs sm:text-sm hover:bg-blue-50 transition-colors shadow-xs whitespace-nowrap">
+            Vào luyện 150 câu →
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Sub-section Selector Chips -->
+      <div id="theory-chips" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+
+      <!-- Theory Content Cards -->
+      <div id="theory-body" class="space-y-4"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: LUYỆN TẬP 150 CÂU (5 PHẦN × 30 CÂU)                -->
+    <!-- ========================================================= -->
+    <section id="tab-practice" class="hidden space-y-4">
+      <!-- 5 Part Tabs -->
+      <div id="practice-part-tabs" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+
+      <!-- Filter & Action Bar -->
+      <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Subtopic filter -->
+          <div id="practice-subtopic-chips" class="flex flex-wrap items-center gap-1.5 flex-1"></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800">
+          <!-- Status filter -->
+          <div id="practice-status-chips" class="flex flex-wrap items-center gap-1.5"></div>
+          <!-- Actions -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-peek-all" onclick="togglePeekAll()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-blue-400">
+              👁️ Hiện tất cả lời giải
+            </button>
+            <button onclick="openModal('resetPart')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 hover:text-rose-600 dark:hover:text-rose-400 transition-colors">
+              🔄 Làm lại phần này
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-column layout: Left Jump Grid + Right Questions -->
+      <div class="flex flex-col lg:flex-row items-start gap-4">
+        <!-- Quick Jump Grid 1-30 -->
+        <aside class="w-full lg:w-60 shrink-0 lg:sticky lg:top-20 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 shadow-xs">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Lưới câu hỏi (1–30)</span>
+            <span id="practice-grid-stat" class="text-xs font-bold text-blue-600 dark:text-blue-400">0/30</span>
+          </div>
+          <div id="practice-jump-grid" class="grid grid-cols-10 lg:grid-cols-5 gap-1.5"></div>
+          <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500 inline-block"></span> Đúng</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-rose-500 inline-block"></span> Sai</span>
+            <span class="flex items-center gap-1"><span class="text-amber-500">★</span> Đánh dấu</span>
+          </div>
+        </aside>
+
+        <!-- Questions Feed -->
+        <div id="practice-list" class="flex-1 min-w-0 w-full space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: PHÒNG THI THỬ 25 CÂU / 60 PHÚT                     -->
+    <!-- ========================================================= -->
+    <section id="tab-exam" class="hidden space-y-5">
+      <!-- Start Screen -->
+      <div id="exam-start" class="max-w-3xl mx-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-xs space-y-6">
+        <div class="text-center space-y-2">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-2xl">⏱️</div>
+          <h2 class="text-2xl font-extrabold tracking-tight">Phòng Thi Thử TCC1 — Chuẩn Ma Trận IUH</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
+            Mỗi lần tạo đề rút ngẫu nhiên đúng <strong>25 câu</strong> từ kho 150 câu theo ma trận <strong>4 – 5 – 6 – 6 – 4</strong>, giữ nguyên các <strong>chùm câu hỏi</strong> đi liền nhau. Thời gian <strong>60 phút</strong>, thang điểm <strong>10.0</strong> (0.4 điểm/câu).
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300">
+              <tr>
+                <th class="px-3.5 py-2.5 font-bold">Phần</th>
+                <th class="px-3.5 py-2.5 font-bold text-center">Số câu</th>
+                <th class="px-3.5 py-2.5 font-bold">Cấu trúc bốc câu chuẩn</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr><td class="px-3.5 py-2 font-semibold">Phần 1</td><td class="px-3.5 py-2 text-center font-bold text-blue-600 dark:text-blue-400">4</td><td class="px-3.5 py-2 text-slate-600 dark:text-slate-300">2 câu đạo hàm (2/3 dạng: ngược, tham số, ẩn) + 1 Taylor + 1 gần đúng</td></tr>
+              <tr><td class="px-3.5 py-2 font-semibold">Phần 2</td><td class="px-3.5 py-2 text-center font-bold text-blue-600 dark:text-blue-400">5</td><td class="px-3.5 py-2 text-slate-600 dark:text-slate-300">1 PTVP + 1 tính TPSR1 + 1 tính TPSR2 + 2 xét hội tụ TPSR</td></tr>
+              <tr><td class="px-3.5 py-2 font-semibold">Phần 3</td><td class="px-3.5 py-2 text-center font-bold text-blue-600 dark:text-blue-400">6</td><td class="px-3.5 py-2 text-slate-600 dark:text-slate-300">1 chùm 3 câu Cực trị tự do + 1 chùm 3 câu Lagrange</td></tr>
+              <tr><td class="px-3.5 py-2 font-semibold">Phần 4</td><td class="px-3.5 py-2 text-center font-bold text-blue-600 dark:text-blue-400">6</td><td class="px-3.5 py-2 text-slate-600 dark:text-slate-300">3 Bội 2 (đã biết, chưa biết, đổi thứ tự) + 3 Đường (loại 1, loại 2, Green)</td></tr>
+              <tr><td class="px-3.5 py-2 font-semibold">Phần 5</td><td class="px-3.5 py-2 text-center font-bold text-blue-600 dark:text-blue-400">4</td><td class="px-3.5 py-2 text-slate-600 dark:text-slate-300">1 chùm 2 câu $S_n / S$ + 2 câu xét hội tụ chuỗi số dương</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button onclick="startExam()" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition-all">
+            🚀 Bắt đầu làm bài (60 phút)
+          </button>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Điểm cao nhất: <strong id="exam-best-label" class="text-blue-600 dark:text-blue-400">Chưa thi</strong></span>
+        </div>
+      </div>
+
+      <!-- Active Exam & Result Workspace -->
+      <div id="exam-workspace" class="hidden space-y-5">
+        <!-- Result Summary Banner -->
+        <div id="exam-result-card" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-xs space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Đã nộp bài</span>
+                <span id="exam-rank-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/15 text-blue-600 dark:text-blue-400"></span>
+              </div>
+              <h3 class="text-xl font-extrabold">Kết Quả Thi Thử</h3>
+              <p id="exam-result-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="text-right">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Thang điểm 10</div>
+                <div id="exam-score-num" class="text-3xl font-extrabold text-blue-600 dark:text-blue-400">0.00</div>
+              </div>
+              <button onclick="startExam()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition-colors">
+                🔄 Thi đề mới
+              </button>
+            </div>
+          </div>
+
+          <!-- Per-part accuracy -->
+          <div id="exam-part-breakdown" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+
+          <!-- Review filter -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Xem lại bài:</span>
+            <button id="rev-all" onclick="setExamReviewFilter('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors"></button>
+            <button id="rev-wrong" onclick="setExamReviewFilter('wrong')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors"></button>
+          </div>
+        </div>
+
+        <!-- Two-Column Exam Area -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left: Question Display -->
+          <div class="lg:col-span-8 space-y-4">
+            <div id="exam-question-box"></div>
+            <div class="flex items-center justify-between gap-2">
+              <button id="btn-ex-prev" onclick="moveExam(-1)" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors">
+                ← Câu trước
+              </button>
+              <button id="btn-ex-flag" onclick="toggleExamFlag()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold hover:bg-amber-50 dark:hover:bg-amber-950/30 transition-colors">
+                🚩 Cắm cờ
+              </button>
+              <button id="btn-ex-next" onclick="moveExam(1)" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold disabled:opacity-40 transition-colors">
+                Câu sau →
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Timer & 25-Question Palette -->
+          <div class="lg:col-span-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-xs space-y-4 lg:sticky lg:top-20">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Thời gian</div>
+                <div id="exam-timer" class="text-2xl font-extrabold font-mono text-blue-600 dark:text-blue-400 mt-0.5">60:00</div>
+              </div>
+              <div class="text-right">
+                <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Đã chọn</div>
+                <div id="exam-done-count" class="text-lg font-bold mt-0.5">0 / 25</div>
+              </div>
+            </div>
+            <div id="exam-palette" class="grid grid-cols-5 gap-2"></div>
+            <div class="flex flex-wrap gap-3 text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-blue-600 inline-block"></span> Đã chọn</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-400 inline-block"></span> Cắm cờ</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-slate-200 dark:bg-slate-800 inline-block"></span> Chưa làm</span>
+            </div>
+            <button id="btn-ex-submit" onclick="openModal('submitExam')" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-colors">
+              ✅ Nộp bài &amp; Chấm điểm
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CUSTOM CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-2xl space-y-4">
+      <h3 id="modal-title" class="text-base font-bold">Xác nhận</h3>
+      <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300"></p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Hủy</button>
+        <button id="modal-ok-btn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 transition-colors">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl"></div>
+
+  <script>
+    const R = String.raw;
+
+    // =========================================================================
+    // 1. DỮ LIỆU TAB 1: ÔN TẬP TỔNG HỢP (PHẦN 0 – PHẦN 5)
+    // =========================================================================
+    const THEORY_SECTIONS = [
+      { id: 0, short: 'Phần 0', title: 'Thiết lập Casio & 5 Luật Chống Lỗi' },
+      { id: 1, short: 'Phần 1', title: 'Đạo hàm 1 biến, Taylor & Gần đúng (4 câu)' },
+      { id: 2, short: 'Phần 2', title: 'Tích phân 1 biến, PTVP & TPSR (5 câu)' },
+      { id: 3, short: 'Phần 3', title: 'Cực trị hàm 2 biến (6 câu)' },
+      { id: 4, short: 'Phần 4', title: 'TP Bội 2 (4A) & TP Đường (4B) (6 câu)' },
+      { id: 5, short: 'Phần 5', title: 'Chuỗi số dương (4 câu)' }
+    ];
+
+    const THEORY_CARDS = {
+      0: [
+        {
+          title: 'Bước 0 bắt buộc trước khi đụng vào đề',
+          formula: R`Kiểm tra đỉnh màn hình Casio fx-580VN X phải có chữ <strong><code>R</code> (Radian)</strong>: bấm <code>SHIFT → MENU → 2 → 2</code>.<br/>Quên chuyển sang Radian sẽ làm sai 100% câu đạo hàm lượng giác, Taylor lượng giác và tích phân đường tròn.`,
+          casio: R`Phím đạo hàm tại điểm $\left.\frac{d}{dx}(\square)\right|_{x=\square}$: bấm <code>SHIFT</code> + phím tích phân <code>∫</code>.<br/>Phím tổng $\sum$: bấm <code>SHIFT</code> + phím <code>x</code>.<br/>Giải phương trình bậc 2, 3 lấy đủ nghiệm: <code>MENU 9 → 2 → 2</code> (hoặc <code>3</code>).`,
+          trap: R`<strong>5 lỗi làm "chết đứng" máy &amp; cách né 100%:</strong>
+          <div class="overflow-x-auto mt-2">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead><tr class="border-b border-rose-200 dark:border-rose-800"><th class="py-1.5 pr-2">Lỗi</th><th class="py-1.5 pr-2">Nguyên nhân</th><th class="py-1.5">Cách né</th></tr></thead>
+              <tbody class="divide-y divide-rose-100 dark:divide-rose-900/50">
+                <tr><td class="py-1.5 pr-2 font-bold">Math ERROR</td><td class="py-1.5 pr-2">Đẩy $X=10^{10}$ vào $n!, a^n, e^x$ vượt $10^{99}$</td><td class="py-1.5">Đa thức/căn: $10^4, 10^5$; Mũ $a^n, e^x$: $20$–$30$; $n!$: tối đa $20$–$30$</td></tr>
+                <tr><td class="py-1.5 pr-2 font-bold">Treo máy</td><td class="py-1.5 pr-2">Nhập cận $\pm\infty$, mẫu $=0$ vào $\int$ hoặc $\sum$ đến $1000$</td><td class="py-1.5">TPSR dùng cận giả nhỏ ($5, -1, 0.2, \pi/6$); $\sum$ tối đa $100$ (phân thức) / $30$ (mũ)</td></tr>
+                <tr><td class="py-1.5 pr-2 font-bold">Nhầm biến d/dx</td><td class="py-1.5 pr-2">Casio chỉ đạo hàm theo <code>X</code></td><td class="py-1.5">Đạo hàm theo biến nào gõ biến đó là <code>X</code>, biến kia thay thẳng con số cụ thể</td></tr>
+                <tr><td class="py-1.5 pr-2 font-bold">Trùng đáp án</td><td class="py-1.5 pr-2">Thử số quá đẹp $0, 1$</td><td class="py-1.5">Luôn chọn số thử lệch như $x=2, y=3$ hoặc $1.5$</td></tr>
+                <tr><td class="py-1.5 pr-2 font-bold">Thiếu nghiệm</td><td class="py-1.5 pr-2"><code>SHIFT SOLVE</code> chỉ ra 1 nghiệm</td><td class="py-1.5">Đa thức bậc 2, 3 dùng <code>MENU 9 → 2</code> để lấy đủ mọi nghiệm</td></tr>
+              </tbody>
+            </table>
+          </div>`
+        }
+      ],
+      1: [
+        {
+          title: '1.1. Đạo hàm hàm ngược — $(f^{-1})\'(y_0) = \\frac{1}{f\'(x_0)}$',
+          formula: R`Nếu $y_0 = f(x_0)$ và $f'(x_0) \ne 0$ thì $(f^{-1})'(y_0) = \dfrac{1}{f'(x_0)}$. Tuyệt đối không ngồi rút $x$ theo $y$.`,
+          casio: R`Bấm <code>SHIFT SOLVE</code> giải $f(X) = y_0$ để lấy $x_0$, bấm <code>STO A</code>. Sau đó bấm phân số $\dfrac{1}{\left.\frac{d}{dx}(f(X))\right|_{x=A}}$ là ra đáp án ngay.`,
+          trap: R`Hay bấm mỗi $\left.\frac{d}{dx}f(X)\right|_{x=A}$ rồi quên lấy $1$ chia cho nó, hoặc thế thẳng $y_0$ vào $f'(x)$ mà quên giải tìm $x_0$.`
+        },
+        {
+          title: '1.2. Đạo hàm hàm tham số — $x=x(t),\\; y=y(t)$',
+          formula: R`Cấp 1: $y'_x = \dfrac{y'_t}{x'_t}$. &emsp; Cấp 2: $y''_{xx} = \dfrac{(y'_x)'_t}{x'_t}$.`,
+          casio: R`Đổi mọi chữ $t$ thành <code>X</code>.<br/>• <strong>Cấp 1 tại $t_0$:</strong> bấm thẳng $\dfrac{\left.\frac{d}{dx}(y(X))\right|_{x=t_0}}{\left.\frac{d}{dx}(x(X))\right|_{x=t_0}}$.<br/>• <strong>Cấp 2 tại $t_0$:</strong> rút gọn tay 1 dòng $g(X) = \frac{y'_t}{x'_t}$ rồi bấm $\dfrac{\left.\frac{d}{dx}(g(X))\right|_{x=t_0}}{\left.\frac{d}{dx}(x(X))\right|_{x=t_0}}$.`,
+          trap: R`<strong>CẤM</strong> lấy $\frac{y''_t}{x''_t}$ cho đạo hàm cấp 2, và Casio không lồng 2 dấu $\frac{d}{dx}$ vào nhau được.`
+        },
+        {
+          title: '1.3. Đạo hàm hàm ẩn — $F(x,y) = 0 \\Rightarrow y\' = -\\frac{F\'_x}{F\'_y}$',
+          formula: R`Đẩy hết về một vế tạo $F(x,y) = 0$. Đạo hàm theo $x$ đặt trên tử, đạo hàm theo $y$ đặt dưới mẫu, gắn <strong>dấu trừ $(-)$</strong> đằng trước.`,
+          casio: R`Bấm 1 phân số duy nhất tại $(x_0; y_0)$: $-\dfrac{\left.\frac{d}{dx}(F(X, y_0))\right|_{x=x_0}}{\left.\frac{d}{dx}(F(x_0, X))\right|_{x=y_0}}$. (Tử giữ $x=X$, thay $y=y_0$; mẫu thay $x=x_0$, đổi $y=X$).`,
+          trap: R`Quên dấu trừ $(-)$ đằng trước phân số là dính ngay đáp án nhiễu!`
+        },
+        {
+          title: '1.4. Khai triển Taylor tại $a$ &amp; 1.5. Tính gần đúng $f(a+\\varepsilon)$',
+          formula: R`Taylor tại $a$: $f(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x-a)^k + o((x-a)^n)$.<br/>
+          <strong>5 Maclaurin cốt lõi ($u \to 0$):</strong> $e^u = 1+u+\frac{u^2}{2!}+\frac{u^3}{3!}$;\; $\ln(1+u)=u-\frac{u^2}{2}+\frac{u^3}{3}$;\; $\sin u = u-\frac{u^3}{3!}$;\; $\cos u = 1-\frac{u^2}{2!}+\frac{u^4}{4!}$;\; $(1+u)^\alpha = 1+\alpha u+\frac{\alpha(\alpha-1)}{2!}u^2$.<br/>
+          <strong>Tính gần đúng cấp 1:</strong> $f(a+\varepsilon) \approx f(a) + f'(a)\cdot\varepsilon$.`,
+          casio: R`• <strong>Taylor:</strong> Lưu <code>A = a + 0.01</code>, bấm <code>|f(A) - Đáp án(A)|</code> (bỏ phần $o(\dots)$). Đáp án đúng lệch cực bé cỡ $10^{-8}$ đến $10^{-11}$.<br/>• <strong>Tính gần đúng:</strong> Bấm thẳng <code>f(a) + [d/dx(f(X))|x=a] * ε</code> rồi đối chiếu 4 đáp án.`,
+          trap: R`Không chọn $a + 10^{-6}$ (bị làm tròn mất bậc 3); nhớ $\ln(1+u)$ chia cho $2, 3$ chứ không phải $2!, 3!$.`
+        }
+      ],
+      2: [
+        {
+          title: '2.1. Phương trình vi phân (Tách biến &amp; Tuyến tính cấp 1)',
+          formula: R`• Tách biến: $f(y)dy = g(x)dx \Rightarrow \int f(y)dy = \int g(x)dx + C$.<br/>• Tuyến tính cấp 1 $y' + p(x)y = q(x)$: $y = e^{-\int p(x)dx}\left(\int q(x)e^{\int p(x)dx}dx + C\right)$.`,
+          casio: R`<strong>Thử ngược 2 vòng (không cần giải):</strong><br/>1) Thay điều kiện đầu $y(x_0) = y_0$ vào 4 đáp án để loại ngay.<br/>2) Chọn $x = 1.5$ (nếu có $C$ cho $C = 2$). Bấm <code>d/dx(Đáp án)|x=1.5</code> lưu <code>A</code> ($y'$), tính <code>Đáp án(1.5)</code> lưu <code>B</code> ($y$). Thế vào PTVP xem <code>VT - VP = 0</code>.`,
+          trap: R`Nếu PTVP có $\ln x$ hay $\frac{1}{x-1}$ phải chọn số thử nằm trong miền xác định (vd $x=2.3$).`
+        },
+        {
+          title: '2.2. Tính tích phân suy rộng loại 1 &amp; loại 2 (dạng $\\lim$)',
+          formula: R`• Loại 1: cận $\pm\infty \Rightarrow \lim_{a\to\pm\infty} \int$. &emsp; • Loại 2: mẫu $=0$ tại cận $c \Rightarrow \lim_{a\to c^\pm} \int$.`,
+          casio: R`Thay cận suy rộng bằng <strong>cận giả nằm bên trong</strong>: $+\infty \to 5$, $-\infty \to -1$, $[0; \pi/4] \to \pi/6$, $[0;1] \to 0.2$. Bấm $\int$ xác định ra số $K$, rồi thay đúng $a$ đó vào biểu thức trong $\lim$ của 4 đáp án xem cái nào khớp $K$.`,
+          trap: R`Không bao giờ nhập $0$ (làm mẫu $=0$) hay $10^{10}$ trực tiếp vào phím $\int$ kẻo treo máy hoặc ` + '`Math ERROR`' + `.`
+        },
+        {
+          title: '2.3. Xét tính hội tụ tích phân suy rộng loại 1 &amp; loại 2',
+          formula: R`• <strong>Loại 1 ($x\to+\infty$):</strong> Giữ mũ lớn nhất, gạch $\ln^k x$ cộng với $x^m$. Đưa về $\int \frac{dx}{x^p}$: <strong>Hội tụ $\iff p > 1$</strong>.<br/>• <strong>Loại 2 ($x\to x_0$):</strong> Thay $x=x_0$ vào mọi cụm khác $0$; dùng $\sin u \sim \tan u \sim \ln(1+u) \sim e^u-1 \sim u$. Đưa về $\int \frac{dx}{(x-x_0)^p}$: <strong>Hội tụ $\iff p < 1$</strong>.`,
+          casio: R`• <strong>Tìm hàm tương đương:</strong> Cho $\alpha = 1$, <code>CALC</code> tỷ số $\frac{\text{Hàm đề}}{\text{Đáp án}}$ 2 lần ($10^4, 10^5$ cho loại 1; $x_0 \pm 10^{-4}, 10^{-5}$ cho loại 2). Đáp án đúng đứng yên ở hằng số khác $0$.<br/>• <strong>Tìm $\alpha$:</strong> Nhập <code>X*f(X)</code> (loại 1) hoặc <code>|X-x_0|*f(X)</code> (loại 2), thử các mốc biên $\alpha$ ở đáp án để tìm mốc ra cỡ $1$, rồi thử lệch 1 đơn vị xem phía nào tụt về $0$.`,
+          trap: R`Rất dễ nhầm điều kiện ngược nhau giữa 2 loại: <em>Vô cực ($p > 1$)</em> và <em>Hữu hạn ($p < 1$)</em>.`
+        }
+      ],
+      3: [
+        {
+          title: '3.1. Chùm 1: Cực trị tự do (3 câu)',
+          formula: R`• <strong>Câu 1 ($df$):</strong> $df = f'_x\,dx + f'_y\,dy$.<br/>• <strong>Câu 2 (Điểm dừng):</strong> Giải hệ $f'_x = 0,\; f'_y = 0$.<br/>• <strong>Câu 3 (Phân loại):</strong> $A=f''_{xx}, B=f''_{xy}, C=f''_{yy}, \Delta = AC - B^2$: $\Delta>0, A>0$ (Cực tiểu); $\Delta>0, A<0$ (Cực đại); $\Delta<0$ (Không cực trị).`,
+          casio: R`• <strong>Câu 1:</strong> Chọn $x=2, y=3$, bấm <code>d/dx(f(X,3))|x=2</code> và <code>d/dx(f(2,X))|x=3</code> rồi đối chiếu 4 đáp án.<br/>• <strong>Câu 2:</strong> <code>CALC</code> tọa độ các điểm khác nhau ở 4 đáp án vào $f'_x, f'_y$ (hoặc <code>MENU 9 → 2</code> nếu tách biến).<br/>• <strong>Câu 3 — Mẹo 3 khuôn đa thức (chỉ <code>CALC</code> thẳng $f(x;y)$, bỏ $A,B,C,\Delta$):</strong><br/>1) <em>Dính $xy$ ($ax^3+by^3+cxy+d$):</em> bỏ $(0;0)$; điểm còn lại $f(M)>f(0;0)$ là <strong>Đại</strong>, nhỏ hơn là <strong>Tiểu</strong>.<br/>2) <em>Tách biến 4 điểm dừng:</em> $f$ cao nhất là <strong>Đại</strong>, thấp nhất là <strong>Tiểu</strong>, 2 điểm giữa bỏ.<br/>3) <em>Tách biến 2 điểm dừng:</em> trước bình phương <strong>âm</strong> $\to$ chỉ có <strong>Đại</strong> (chọn $f$ lớn); <strong>dương</strong> $\to$ chỉ có <strong>Tiểu</strong> (chọn $f$ nhỏ).`,
+          trap: R`Nhầm dấu khi đề đặt nhân tử chung ở $df$ (vd $-3(x^2-2x-8)$); lộn dấu $A>0$ là cực tiểu, $A<0$ là cực đại.`
+        },
+        {
+          title: '3.2. Chùm 2: Cực trị có điều kiện — Lagrange (3 câu)',
+          formula: R`$L(x;y) = f(x;y) + \lambda\varphi(x;y)$.<br/>• <strong>Điểm dừng:</strong> $L'_x = 0, L'_y = 0, \varphi = 0$.<br/>• <strong>Vi phân cấp 2:</strong> $d^2L = L''_{xx}dx^2 + 2L''_{xy}dxdy + L''_{yy}dy^2$.<br/>• <strong>Kết luận:</strong> $d^2L > 0$ (Cực tiểu); $d^2L < 0$ (Cực đại).`,
+          casio: R`• <strong>Câu 1 (Điểm dừng):</strong> Lọc $\varphi(x;y)=0$ trước! Đường tròn $z=ax+by+c, x^2+y^2=R^2$ thì tọa độ tỉ lệ $(a;b)$. Dạng khác rút $\lambda$ từ $L'_x=0$ rồi bấm <code>d/dx(L)</code> theo $y$ tại $y_0$ xem $=0$.<br/>• <strong>Câu 2 ($d^2L$):</strong> <strong>Quy tắc nhân đôi bậc 2</strong> — hệ số $x^2, y^2, xy$ trong $L$ nhân $2$ ra ngay hệ số $dx^2, dy^2, dxdy$.<br/>• <strong>Câu 3 (Đại/Tiểu):</strong> Nếu $z$ tại 2 điểm dừng khác nhau thì $z$ lớn là <strong>Đại</strong>, nhỏ là <strong>Tiểu</strong>. Nếu $z$ hòa nhau (như $xy+k=0$) dùng <strong>Chiêu Điểm Hàng Xóm</strong>: nhích $x_0$ thêm $0.1$, tính lại $y$ từ $\varphi=0$ rồi bấm $z$ (hàng xóm lớn hơn $\to$ Tiểu, nhỏ hơn $\to$ Đại).`,
+          trap: R`<strong>4 bẫy Phần 3:</strong> (1) Quên hệ số 2 trước $dxdy$ ở $d^2L$; (2) Nhầm dấu nhân tử chung ở $df$; (3) Lộn dấu $A$ ở cực trị tự do; (4) Quên check $\varphi(x;y)=0$ ở Lagrange.`
+        }
+      ],
+      4: [
+        {
+          title: '4A. Tích phân bội 2 — Miền đã biết, chưa biết &amp; Đổi thứ tự',
+          formula: R`Cận <strong>NGOÀI</strong> luôn là <strong>SỐ</strong>, cận <strong>TRONG</strong> mới chứa biến; tính từ trong ra ngoài (coi biến ngoài là hằng số).<br/>
+          Nguyên hàm nhanh theo $y$ (coi $x$ là số): $x \to xy$, $12xy \to 6xy^2$, $xe^{xy} \to e^{xy}$.`,
+          casio: R`• <strong>Tính giá trị (Mọi dạng):</strong> <strong>1 dòng tay lớp trong</strong> (nguyên hàm rồi thay <code>(trên) - (dưới)</code>, không rút gọn) $\to$ <strong>1 phát Casio lớp ngoài</strong> (đổi biến ngoài thành <code>X</code>).<br/>• <strong>Miền chưa xác định:</strong> Cho 2 đường bằng nhau bấm <code>MENU 9 → 2</code> lấy 2 giao điểm làm cận ngoài; chọn 1 số ở giữa thế vào 2 đường: <strong>nhỏ ở dưới, lớn ở trên</strong>.<br/>• <strong>Đổi thứ tự tích phân (Khỏi vẽ hình):</strong> Tạo 1 điểm $(x_0; y_0)$ lệch sát biên từ đề bài, đem lọc 4 đáp án qua 3 chốt: (1) Cận ngoài không chứa biến; (2) Tọa độ ngoài nằm trong cận ngoài; (3) <code>Cận dưới &lt; Tọa độ trong &lt; Cận trên</code>.`,
+          trap: R`Quên $e^0 = 1$ (nhầm thành $0$) khi thay cận $0$ vào $e^{xy}$; chọn điểm quá tròn ở bài đổi thứ tự.`
+        },
+        {
+          title: '4B. Tích phân đường (Loại 1, Loại 2 &amp; Công thức Green)',
+          formula: R`Phân biệt trong 2 giây: đuôi <strong><code>dl</code></strong> $\to$ Loại 1 (cận nhỏ $\to$ lớn); <strong><code>P dx + Q dy</code></strong> đi $A \to B$ $\to$ Loại 2 (cận $A \to B$, cấm đảo!); vòng tròn <strong>$\oint_C$ / Green</strong> $\to$ $\iint_D (Q'_x - P'_y)\,dxdy$ (<em>"Quốc X trừ Phải Y"</em>).`,
+          casio: R`<strong>Chữ <code>dx</code> ở đuôi khung $\int(\square)\,dx$ trên Casio máy tự in sẵn, KHÔNG gõ tay!</strong> Bảng "Nhân cái gì, nhân vào đâu":
+          <div class="overflow-x-auto mt-2">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead><tr class="border-b border-amber-300 dark:border-amber-700"><th class="py-1.5 pr-2">Dạng</th><th class="py-1.5 pr-2">Cận trên Casio</th><th class="py-1.5">Nhập vào ô trống trong ngoặc</th></tr></thead>
+              <tbody class="divide-y divide-amber-200/70 dark:divide-amber-800/50">
+                <tr><td class="py-1.5 pr-2 font-bold">Loại 1 Đoạn thẳng</td><td class="py-1.5 pr-2">$0 \to 1$</td><td class="py-1.5"><code>(toàn bộ f thay x1+Δx·X, y1+Δy·X) × L</code></td></tr>
+                <tr><td class="py-1.5 pr-2 font-bold">Loại 1 Đường cong</td><td class="py-1.5 pr-2">$a \to b$</td><td class="py-1.5"><code>(toàn bộ f thay y(X)) × √(1 + (y'(X))²)</code></td></tr>
+                <tr><td class="py-1.5 pr-2 font-bold">Loại 1 Đường tròn (R)</td><td class="py-1.5 pr-2">Góc I: $0\to\pi/2$; trên: $0\to\pi$</td><td class="py-1.5"><code>(toàn bộ f thay RcosX, RsinX) × R</code></td></tr>
+                <tr><td class="py-1.5 pr-2 font-bold">Loại 2 ($y=y(x)$)</td><td class="py-1.5 pr-2">$x_A \to x_B$ (cấm đảo)</td><td class="py-1.5"><code>(P) + (Q) × y'(X)</code></td></tr>
+                <tr><td class="py-1.5 pr-2 font-bold">Green</td><td class="py-1.5 pr-2">Chiều dương giữ dấu</td><td class="py-1.5">Nếu $Q'_x - P'_y = k$ (hằng số) $\Rightarrow k \times S_D$; còn biến $\Rightarrow$ giải như 4A</td></tr>
+              </tbody>
+            </table>
+          </div>`,
+          trap: R`<strong>6 bẫy Phần 4:</strong> (1) Quên ngoặc bọc toàn bộ $f$ ở Loại 1; (2) Thiếu ngoặc <code>(-2X)²</code> trong căn gây Math ERROR; (3) Quên Radian ` + '`R`' + `; (4) Bấm AC quá sớm khi căn chạy 3–6 giây; (5) Tự đảo cận ở Loại 2; (6) Sai dấu $2y - (-2y) = 4y$ ở Green.`
+        }
+      ],
+      5: [
+        {
+          title: '5.1. Dạng 1: Chùm 2 câu Tổng riêng $S_n$ &amp; Tổng chuỗi $S$',
+          formula: R`Phân thức triệt tiêu: $\frac{1}{(an+b)(an+c)} = \frac{1}{c-b}(\frac{1}{an+b}-\frac{1}{an+c})$. Cấp số nhân: $S_n = u_1\frac{1-q^n}{1-q}$, hội tụ khi $|q|<1$ với $S = \frac{u_1}{1-q}$.`,
+          casio: R`• <strong>Câu $S_n$:</strong> Thay $n=1$ (và $n=2$ nếu trùng) vào 4 đáp án xem cái nào khớp $u_1$ (và $u_1+u_2$).<br/>• <strong>Câu $S$:</strong> <code>CALC X=1000</code> (phân thức) hoặc <code>X=30</code> (hàm mũ) vào $S_n$ vừa tìm; hoặc bấm phím tổng $\sum_{X=1}^{100}$ / $\sum_{X=1}^{30}$.`,
+          trap: R`Không gõ cận trên $1000$ vào phím $\sum$ kẻo treo máy; cơ số $q > 1$ thì $S = +\infty$.`
+        },
+        {
+          title: '5.2. Dạng 2: Xét tính hội tụ chuỗi số dương (4 vũ khí)',
+          formula: R`Bảng sức mạnh ($n\to+\infty$): $\ln n \ll n^k \ll a^n \ll n! \ll n^n$.<br/>
+          • <strong>Điều kiện cần:</strong> $\lim u_n \ne 0 \Rightarrow$ Phân kỳ ngay.<br/>
+          • <strong>So sánh ($\sum 1/n^\alpha$):</strong> $\alpha > 1$ Hội tụ; $\alpha \le 1$ Phân kỳ.<br/>
+          • <strong>D'Alembert ($L = \lim \frac{u_{n+1}}{u_n}$) &amp; Cauchy ($L = \lim \sqrt[n]{u_n}$):</strong> $L < 1$ Hội tụ; $L > 1$ Phân kỳ.`,
+          casio: R`• <strong>Bước 0:</strong> <code>CALC X=1000</code> (hoặc $20$), khác $0 \Rightarrow$ Phân kỳ ngay.<br/>• <strong>So sánh:</strong> Nhẩm hiệu bậc (mẫu $-$ tử) HOẶC bấm Casio đo $\alpha = \log(A \div B)$ với $A = u(10^4), B = u(10^5)$.<br/>• <strong>D'Alembert:</strong> Bấm $u(X+1)/u(X)$ tại <code>X=50, 100</code> (không $n!$) hoặc <strong><code>X=20, 30</code> (có $n!, n^n$)</strong>. Bảng nhẩm: $a^n \to a$, $n! \to n$, $n^n \to en$, $n^k \to 1$.<br/>• <strong>Cauchy:</strong> <strong>Tự lột 1 lớp mũ $n$</strong> trước khi gõ máy, rồi <code>CALC X=100, 1000</code>.`,
+          trap: R`<strong>5 bẫy Phần 5:</strong> (1) Gõ $X=100$ vào $n!, n^n$ gây Math ERROR; (2) Gõ $X=10^{10}$ vào Cauchy còn mũ $X$ làm tròn sai về $1$; (3) Quên ngoại lệ <strong>$\sum \frac{e^n n!}{n^n}$ PHÂN KỲ</strong>; (4) Mốc $\alpha = 1$ là PHÂN KỲ; (5) Tìm tham số $\alpha/\beta$ luôn lấy dấu chặt ($>$), không lấy $\ge$.`
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. BỘ SINH NGÂN HÀNG ĐÚNG 150 CÂU (5 PHẦN × 30 CÂU) — 100% CHUẨN TOÁN HỌC
+    // =========================================================================
+    function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; }
+    function frac(n, d) {
+      if (d < 0) { n = -n; d = -d; }
+      const g = gcd(n, d); n /= g; d /= g;
+      if (d === 1) return `${n}`;
+      return n < 0 ? `-\\frac{${-n}}{${d}}` : `\\frac{${n}}{${d}}`;
+    }
+
+    function buildQuestionBank() {
+      const bank = [];
+      let uid = 1;
+      const add = (part, subtopic, obj) => {
+        bank.push({ id: `q${uid++}`, part, subtopic, ...obj });
+      };
+
+      // ======================= PHẦN 1: 30 CÂU =======================
+      // 1A: 6 câu Đạo hàm hàm ngược
+      const invCases = [
+        { a:1, b:1, c:-2, x0:1, fStr:'x^3 + x - 2', fpStr:'3x^2 + 1' },
+        { a:1, b:2, c:1,  x0:1, fStr:'x^3 + 2x + 1', fpStr:'3x^2 + 2' },
+        { a:1, b:3, c:-1, x0:1, fStr:'x^3 + 3x - 1', fpStr:'3x^2 + 3' },
+        { a:2, b:1, c:0,  x0:1, fStr:'2x^3 + x', fpStr:'6x^2 + 1' },
+        { a:1, b:1, c:2,  x0:2, fStr:'x^3 + x + 2', fpStr:'3x^2 + 1' },
+        { a:1, b:4, c:-5, x0:1, fStr:'x^3 + 4x - 5', fpStr:'3x^2 + 4' }
+      ];
+      invCases.forEach(t => {
+        const y0 = t.a * t.x0**3 + t.b * t.x0 + t.c;
+        const fp = 3 * t.a * t.x0**2 + t.b;
+        add(1, 'Hàm ngược', {
+          q: R`Cho hàm số $f(x) = ${t.fStr}$. Giá trị đạo hàm hàm ngược $(f^{-1})'(${y0})$ bằng:`,
+          opts: [`$${frac(1, fp)}$`, `$${fp}$`, `$${frac(-1, fp)}$`, `$${frac(1, fp + 2)}$`],
+          correct: 0,
+          sol: R`Giải $f(x_0) = ${y0} \iff x_0 = ${t.x0}$. Ta có $f'(x) = ${t.fpStr} \Rightarrow f'(${t.x0}) = ${fp}$. Vậy $(f^{-1})'(${y0}) = ${frac(1, fp)}$.`,
+          casio: R`Bấm <code>SHIFT SOLVE</code> giải $${t.fStr} = ${y0}$ ra $x_0 = ${t.x0}$ (lưu <code>A</code>). Bấm $\dfrac{1}{\left.\frac{d}{dx}(${t.fStr})\right|_{x=A}} = ${frac(1, fp)}$.`
+        });
+      });
+
+      // 1B: 6 câu Đạo hàm hàm tham số (3 cấp 1 + 3 cấp 2)
+      [
+        { x:'e^{2t}', y:'t^2 + 3t', t0:0, ans:'\\frac{3}{2}', opts:['$3$','$\\frac{3}{2}$','$\\frac{2}{3}$','$\\frac{5}{2}$'], c:1, sol:R`$x'_t=2e^{2t}, y'_t=2t+3$. Tại $t=0$: $y'_x = \frac{3}{2}$.`, casio:R`Bấm $\frac{d/dx(X^2+3X)|_{x=0}}{d/dx(e^{2X})|_{x=0}} = \frac{3}{2}$.` },
+        { x:'t^2 + 1', y:'t^3 - t', t0:1, ans:'1', opts:['$1$','$2$','$\\frac{1}{2}$','$3$'], c:0, sol:R`$x'_t=2t, y'_t=3t^2-1$. Tại $t=1$: $y'_x = \frac{2}{2} = 1$.`, casio:R`Bấm $\frac{d/dx(X^3-X)|_{x=1}}{d/dx(X^2+1)|_{x=1}} = 1$.` },
+        { x:'\\ln(t+1)', y:'t^2 + 2t', t0:0, ans:'2', opts:['$1$','$4$','$2$','$\\frac{1}{2}$'], c:2, sol:R`$x'_t=\frac{1}{t+1}, y'_t=2t+2$. Tại $t=0$: $y'_x = \frac{2}{1} = 2$.`, casio:R`Bấm $\frac{d/dx(X^2+2X)|_{x=0}}{d/dx(\ln(X+1))|_{x=0}} = 2$.` },
+        { x:'t^2 + 1', y:'t^3 - 3t', t0:1, ans:'\\frac{3}{2}', opts:['$3$','$\\frac{3}{2}$','$0$','$6$'], c:1, is2:true, sol:R`$y'_x = \frac{3t^2-3}{2t} = \frac{3}{2}t - \frac{3}{2t}$. $(y'_x)'_t = \frac{3}{2} + \frac{3}{2t^2}$, tại $t=1$ bằng $3$. Chia $x'(1)=2 \Rightarrow y''_{xx}(1) = \frac{3}{2}$.`, casio:R`Rút gọn $g(X) = \frac{3X^2-3}{2X}$. Bấm $\frac{d/dx(g(X))|_{x=1}}{d/dx(X^2+1)|_{x=1}} = \frac{3}{2}$ (cấm lấy $y''_t/x''_t$).` },
+        { x:'2t + 1', y:'t^3 + t', t0:1, ans:'\\frac{3}{2}', opts:['$3$','$\\frac{3}{4}$','$\\frac{3}{2}$','$6$'], c:2, is2:true, sol:R`$y'_x = \frac{3t^2+1}{2} \Rightarrow (y'_x)'_t = 3t$. Chia $x'_t = 2 \Rightarrow y''_{xx}(1) = \frac{3}{2}$.`, casio:R`Rút gọn $g(X) = \frac{3X^2+1}{2}$, bấm $\frac{d/dx(g(X))|_{x=1}}{d/dx(2X+1)|_{x=1}} = \frac{3}{2}$.` },
+        { x:'e^t', y:'e^{2t}', t0:0, ans:'2', opts:['$2$','$4$','$1$','$\\frac{1}{2}$'], c:0, is2:true, sol:R`$y'_x = \frac{2e^{2t}}{e^t} = 2e^t \Rightarrow (y'_x)'_t = 2e^t$. Chia $x'_t = e^t \Rightarrow y''_{xx} = 2$.`, casio:R`Rút gọn $g(X) = 2e^X$, bấm $\frac{d/dx(2e^X)|_{x=0}}{d/dx(e^X)|_{x=0}} = 2$.` }
+      ].forEach(t => {
+        add(1, 'Hàm tham số', {
+          q: R`Cho hàm tham số $\begin{cases} x = ${t.x} \\ y = ${t.y} \end{cases}$. Giá trị đạo hàm ${t.is2 ? 'cấp hai $y\'\'_{xx}$' : 'cấp một $y\'_x$'} tại $t = ${t.t0}$ bằng:`,
+          opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio
+        });
+      });
+
+      // 1C: 6 câu Đạo hàm hàm ẩn
+      [
+        { eq:'e^y + xy = e', x0:0, y0:1, opts:['$\\frac{1}{e}$','$-e$','$-\\frac{1}{e}$','$-1$'], c:2, sol:R`$F'_x=y=1, F'_y=e^y+x=e \Rightarrow y'(0) = -\frac{1}{e}$.`, casio:R`Bấm $-\frac{d/dx(e^1+X\cdot 1 - e)|_{x=0}}{d/dx(e^X+0\cdot X - e)|_{x=1}} = -\frac{1}{e}$.` },
+        { eq:'x^2 + xy + y^3 = 3', x0:1, y0:1, opts:['$\\frac{3}{4}$','$-\\frac{4}{3}$','$-\\frac{3}{4}$','$-\\frac{1}{2}$'], c:2, sol:R`$F'_x=2x+y=3, F'_y=x+3y^2=4 \Rightarrow y'(1) = -\frac{3}{4}$.`, casio:R`Bấm $-\frac{d/dx(X^2+X+1-3)|_{x=1}}{d/dx(1+X+X^3-3)|_{x=1}} = -\frac{3}{4}$.` },
+        { eq:'x^2 + y^2 = 5', x0:1, y0:2, opts:['$-\\frac{1}{2}$','$\\frac{1}{2}$','$-2$','$2$'], c:0, sol:R`$F'_x=2x=2, F'_y=2y=4 \Rightarrow y'(1) = -\frac{2}{4} = -\frac{1}{2}$.`, casio:R`Bấm $-\frac{d/dx(X^2+4-5)|_{x=1}}{d/dx(1+X^2-5)|_{x=2}} = -0.5$.` },
+        { eq:'x^3 + y^3 - 3xy = 0', x0:1, y0:2, opts:['$\\frac{1}{3}$','$-\\frac{1}{3}$','$\\frac{1}{2}$','$-\\frac{1}{2}$'], c:0, sol:R`$F'_x=3x^2-3y=-3, F'_y=3y^2-3x=9 \Rightarrow y' = -\frac{-3}{9} = \frac{1}{3}$.`, casio:R`Bấm $-\frac{d/dx(X^3+8-6X)|_{x=1}}{d/dx(1+X^3-3X)|_{x=2}} = \frac{1}{3}$.` },
+        { eq:'x^2y + y^2 = 2', x0:1, y0:1, opts:['$-\\frac{2}{3}$','$\\frac{2}{3}$','$-\\frac{3}{2}$','$-1$'], c:0, sol:R`$F'_x=2xy=2, F'_y=x^2+2y=3 \Rightarrow y'(1) = -\frac{2}{3}$.`, casio:R`Bấm $-\frac{d/dx(X^2+1-2)|_{x=1}}{d/dx(X+X^2-2)|_{x=1}} = -\frac{2}{3}$.` },
+        { eq:'\\ln(xy) + y = 1', x0:1, y0:1, opts:['$-\\frac{1}{2}$','$\\frac{1}{2}$','$-1$','$-2$'], c:0, sol:R`$F'_x=\frac{1}{x}=1, F'_y=\frac{1}{y}+1=2 \Rightarrow y'(1) = -\frac{1}{2}$.`, casio:R`Bấm $-\frac{d/dx(\ln(X)+1-1)|_{x=1}}{d/dx(\ln(X)+X-1)|_{x=1}} = -0.5$.` }
+      ].forEach(t => {
+        add(1, 'Hàm ẩn', {
+          q: R`Cho hàm ẩn $y = y(x)$ thỏa $${t.eq}$$ với $y(${t.x0}) = ${t.y0}$. Giá trị $y'(${t.x0})$ bằng:`,
+          opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio
+        });
+      });
+
+      // 1D: 6 câu Khai triển Taylor
+      [
+        { q:R`Khai triển Taylor của $f(x) = \ln x$ tại $a = 1$ đến cấp $3$ là:`, opts:[R`$(x-1) - \frac{1}{2}(x-1)^2 + \frac{1}{3}(x-1)^3 + o((x-1)^3)$`, R`$(x-1) + \frac{1}{2}(x-1)^2 + \frac{1}{3}(x-1)^3 + o((x-1)^3)$`, R`$(x-1) - \frac{1}{2!}(x-1)^2 + \frac{1}{3!}(x-1)^3 + o((x-1)^3)$`, R`$1 + (x-1) - \frac{1}{2}(x-1)^2 + \frac{1}{3}(x-1)^3 + o((x-1)^3)$`], c:0, sol:R`Đặt $u=x-1 \Rightarrow \ln(1+u) = u - \frac{u^2}{2} + \frac{u^3}{3} + o(u^3)$.`, casio:R`Lưu <code>A = 1.01</code>, bấm <code>|ln(A) - Đáp án(A)|</code>: chỉ câu A lệch cực nhỏ $\approx 2.5\times 10^{-9}$.` },
+        { q:R`Khai triển Maclaurin ($a = 0$) của $f(x) = e^{2x}$ đến cấp $3$ là:`, opts:[R`$1 + 2x + 4x^2 + 8x^3 + o(x^3)$`, R`$1 + 2x + 2x^2 + \frac{4}{3}x^3 + o(x^3)$`, R`$1 + 2x + 2x^2 + \frac{8}{3}x^3 + o(x^3)$`, R`$1 + x + 2x^2 + \frac{4}{3}x^3 + o(x^3)$`], c:1, sol:R`Thay $u=2x$ vào $e^u = 1+u+\frac{u^2}{2}+\frac{u^3}{6} \Rightarrow 1+2x+2x^2+\frac{4}{3}x^3+o(x^3)$.`, casio:R`Lưu <code>A = 0.01</code>, bấm <code>|e^(2A) - Đáp án(A)|</code>: câu B lệch nhỏ nhất ($\approx 6.7\times 10^{-9}$).` },
+        { q:R`Khai triển Taylor của $f(x) = \frac{1}{x}$ tại $a = 1$ đến cấp $3$ là:`, opts:[R`$1 - (x-1) + (x-1)^2 - (x-1)^3 + o((x-1)^3)$`, R`$1 + (x-1) + (x-1)^2 + (x-1)^3 + o((x-1)^3)$`, R`$1 - (x-1) + \frac{1}{2}(x-1)^2 - \frac{1}{6}(x-1)^3 + o((x-1)^3)$`, R`$(x-1) - (x-1)^2 + (x-1)^3 + o((x-1)^3)$`], c:0, sol:R`$\frac{1}{1+u} = 1 - u + u^2 - u^3 + o(u^3)$ với $u = x-1$.`, casio:R`Lưu <code>A = 1.01</code>, bấm <code>|1/A - Đáp án(A)|</code>: câu A lệch cỡ $10^{-8}$.` },
+        { q:R`Khai triển Maclaurin ($a = 0$) của $f(x) = \sin(2x)$ đến cấp $3$ là:`, opts:[R`$2x - \frac{4}{3}x^3 + o(x^3)$`, R`$2x - \frac{8}{3}x^3 + o(x^3)$`, R`$2x + \frac{4}{3}x^3 + o(x^3)$`, R`$2x - \frac{2}{3}x^3 + o(x^3)$`], c:0, sol:R`$\sin u = u - \frac{u^3}{6} + o(u^3)$, thay $u=2x \Rightarrow 2x - \frac{8x^3}{6} = 2x - \frac{4}{3}x^3 + o(x^3)$.`, casio:R`Đổi máy sang <strong>Radian</strong>, lưu <code>A = 0.01</code>, bấm <code>|sin(2A) - Đáp án(A)|</code>: câu A lệch cỡ $10^{-11}$.` },
+        { q:R`Khai triển Maclaurin ($a = 0$) của $f(x) = \sqrt{1+x}$ đến cấp $2$ là:`, opts:[R`$1 + \frac{1}{2}x - \frac{1}{8}x^2 + o(x^2)$`, R`$1 + \frac{1}{2}x + \frac{1}{8}x^2 + o(x^2)$`, R`$1 + \frac{1}{2}x - \frac{1}{4}x^2 + o(x^2)$`, R`$1 - \frac{1}{2}x - \frac{1}{8}x^2 + o(x^2)$`], c:0, sol:R`$(1+x)^{1/2} = 1 + \frac{1}{2}x + \frac{\frac{1}{2}(-\frac{1}{2})}{2}x^2 + o(x^2) = 1 + \frac{1}{2}x - \frac{1}{8}x^2 + o(x^2)$.`, casio:R`Lưu <code>A = 0.01</code>, bấm <code>|√(1+A) - Đáp án(A)|</code>: câu A lệch cỡ $6\times 10^{-8}$.` },
+        { q:R`Khai triển Taylor của $f(x) = e^x$ tại $a = 1$ đến cấp $2$ là:`, opts:[R`$e\left[1 + (x-1) + \frac{1}{2}(x-1)^2\right] + o((x-1)^2)$`, R`$1 + (x-1) + \frac{1}{2}(x-1)^2 + o((x-1)^2)$`, R`$e\left[1 + (x-1) + (x-1)^2\right] + o((x-1)^2)$`, R`$e + e(x-1) - \frac{e}{2}(x-1)^2 + o((x-1)^2)$`], c:0, sol:R`$e^x = e\cdot e^{x-1} = e\left[1 + (x-1) + \frac{(x-1)^2}{2}\right] + o((x-1)^2)$.`, casio:R`Lưu <code>A = 1.01</code>, bấm <code>|e^A - Đáp án(A)|</code>: câu A lệch cỡ $4.5\times 10^{-7}$.` }
+      ].forEach(t => add(1, 'Khai triển Taylor', { q: t.q, opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio }));
+
+      // 1E: 6 câu Tính gần đúng
+      [
+        { q:R`Dùng vi phân cấp 1 tính gần đúng $\arctan(1{,}02)$ (chọn $a=1, \varepsilon=0{,}02$), ta được:`, opts:[R`$\frac{\pi}{4}+0{,}02$`, R`$\frac{\pi}{4}+0{,}01$`, R`$\frac{\pi}{4}-0{,}01$`, R`$\frac{\pi}{4}+0{,}04$`], c:1, sol:R`$f'(1)=\frac{1}{1+1^2}=\frac{1}{2} \Rightarrow \frac{\pi}{4} + \frac{1}{2}(0{,}02) = \frac{\pi}{4} + 0{,}01$.`, casio:R`Chế độ <strong>Radian</strong>: bấm <code>arctan(1) + d/dx(arctan(X))|x=1 * 0.02</code> rồi so 4 đáp án.` },
+        { q:R`Dùng vi phân cấp 1 tính gần đúng $\sqrt[3]{8{,}06}$ (chọn $a=8, \varepsilon=0{,}06$), ta được:`, opts:[R`$2{,}01$`, R`$2{,}005$`, R`$2{,}02$`, R`$2{,}0025$`], c:1, sol:R`$f(8)=2, f'(8)=\frac{1}{3\sqrt[3]{8^2}}=\frac{1}{12} \Rightarrow 2 + \frac{0{,}06}{12} = 2{,}005$.`, casio:R`Bấm <code>∛(8) + d/dx(∛(X))|x=8 * 0.06 = 2.005</code>.` },
+        { q:R`Dùng vi phân cấp 1 tính gần đúng $\sqrt{4{,}04}$ (chọn $a=4, \varepsilon=0{,}04$), ta được:`, opts:[R`$2{,}01$`, R`$2{,}02$`, R`$2{,}04$`, R`$2{,}005$`], c:0, sol:R`$f(4)=2, f'(4)=\frac{1}{2\sqrt{4}}=\frac{1}{4} \Rightarrow 2 + \frac{0{,}04}{4} = 2{,}01$.`, casio:R`Bấm <code>√(4) + d/dx(√(X))|x=4 * 0.04 = 2.01</code>.` },
+        { q:R`Dùng vi phân cấp 1 tính gần đúng $\ln(1{,}03)$ (chọn $a=1, \varepsilon=0{,}03$), ta được:`, opts:[R`$0{,}03$`, R`$1{,}03$`, R`$0{,}015$`, R`$0{,}06$`], c:0, sol:R`$f(1)=\ln 1 = 0, f'(1) = 1 \Rightarrow 0 + 1\cdot 0{,}03 = 0{,}03$.`, casio:R`Bấm <code>ln(1) + d/dx(ln(X))|x=1 * 0.03 = 0.03</code>.` },
+        { q:R`Dùng vi phân cấp 1 tính gần đúng $e^{0{,}02}$ (chọn $a=0, \varepsilon=0{,}02$), ta được:`, opts:[R`$1{,}02$`, R`$1{,}01$`, R`$1{,}04$`, R`$0{,}02$`], c:0, sol:R`$f(0)=1, f'(0)=1 \Rightarrow 1 + 1\cdot 0{,}02 = 1{,}02$.`, casio:R`Bấm <code>e^0 + d/dx(e^X)|x=0 * 0.02 = 1.02</code>.` },
+        { q:R`Dùng vi phân cấp 1 tính gần đúng $\sqrt[3]{27{,}27}$ (chọn $a=27, \varepsilon=0{,}27$), ta được:`, opts:[R`$3{,}01$`, R`$3{,}03$`, R`$3{,}09$`, R`$3{,}001$`], c:0, sol:R`$f(27)=3, f'(27)=\frac{1}{3\cdot 9}=\frac{1}{27} \Rightarrow 3 + \frac{0{,}27}{27} = 3{,}01$.`, casio:R`Bấm <code>∛(27) + d/dx(∛(X))|x=27 * 0.27 = 3.01</code>.` }
+      ].forEach(t => add(1, 'Tính gần đúng', { q: t.q, opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio }));
+
+      // ======================= PHẦN 2: 30 CÂU =======================
+      // 2A: 7 câu PTVP
+      [
+        { q:R`Nghiệm riêng của PTVP $y' + y = e^x$ thỏa $y(0) = 1$ là:`, opts:[R`$y = e^x(2x+1)$`, R`$y = e^{-x}(x+1)$`, R`$y = \frac{e^{-x}+e^x}{2}$`, R`$y = e^x(x+1)$`], c:2, sol:R`$y = e^{-x}(\int e^{2x}dx + C) = \frac{1}{2}e^x + Ce^{-x}$. Từ $y(0)=1 \Rightarrow C=\frac{1}{2}$.`, casio:R`Thử $x=1.5$: bấm <code>d/dx(y)|x=1.5 + y(1.5) - e^1.5</code>, chỉ câu C ra $0$.` },
+        { q:R`Nghiệm riêng của PTVP $y' = 2xy$ thỏa $y(0) = 3$ là:`, opts:[R`$y = 3e^{x^2}$`, R`$y = 3e^{2x}$`, R`$y = e^{x^2} + 2$`, R`$y = 3e^{-x^2}$`], c:0, sol:R`Tách biến $\frac{dy}{y} = 2x\,dx \Rightarrow y = Ce^{x^2}$. Do $y(0)=3 \Rightarrow y = 3e^{x^2}$.`, casio:R`Thử $x=1.5$: bấm <code>d/dx(y)|x=1.5 - 2*1.5*y(1.5)</code>, chỉ A ra $0$.` },
+        { q:R`Nghiệm riêng của PTVP $y' - 2y = 0$ thỏa $y(0) = 5$ là:`, opts:[R`$y = 5e^{-2x}$`, R`$y = 5e^{2x}$`, R`$y = e^{2x} + 4$`, R`$y = 5e^{x^2}$`], c:1, sol:R`Tách biến $\frac{dy}{y} = 2dx \Rightarrow y = Ce^{2x}$. Từ $y(0)=5 \Rightarrow y = 5e^{2x}$.`, casio:R`Thử $x=1.5$: bấm <code>d/dx(y)|x=1.5 - 2*y(1.5) = 0</code> $\Rightarrow$ B.` },
+        { q:R`Nghiệm riêng của PTVP $y' + 2y = 4$ thỏa $y(0) = 3$ là:`, opts:[R`$y = 2 + e^{-2x}$`, R`$y = 2 + e^{2x}$`, R`$y = 3e^{-2x}$`, R`$y = 2 - e^{-2x}$`], c:0, sol:R`$y = e^{-2x}(\int 4e^{2x}dx + C) = 2 + Ce^{-2x}$. Từ $y(0)=3 \Rightarrow C=1$.`, casio:R`Thay $x=0$ loại D ($=1$). Thử $x=1.5$ vào $y'+2y-4=0 \Rightarrow$ A.` },
+        { q:R`Nghiệm riêng của PTVP $y' = \frac{y}{x}$ ($x>0$) thỏa $y(1) = 4$ là:`, opts:[R`$y = 4x$`, R`$y = \frac{4}{x}$`, R`$y = 4x^2$`, R`$y = 4\ln x + 4$`], c:0, sol:R`$\frac{dy}{y} = \frac{dx}{x} \Rightarrow y = Cx$. Từ $y(1)=4 \Rightarrow y = 4x$.`, casio:R`Thử $x=1.5$: $y'(1.5) - y(1.5)/1.5 = 0 \Rightarrow$ A.` },
+        { q:R`Nghiệm riêng của PTVP $y' - y = e^x$ thỏa $y(0) = 2$ là:`, opts:[R`$y = (x+2)e^x$`, R`$y = (x+2)e^{-x}$`, R`$y = (2x+2)e^x$`, R`$y = xe^x + 2$`], c:0, sol:R`$y = e^x(\int e^x e^{-x}dx + C) = (x+C)e^x$. Từ $y(0)=2 \Rightarrow C=2$.`, casio:R`Thử $x=1.5$ vào <code>d/dx(y)|x=1.5 - y(1.5) - e^1.5 = 0</code> $\Rightarrow$ A.` },
+        { q:R`Nghiệm riêng của PTVP $y' = 3x^2 y$ thỏa $y(0) = 2$ là:`, opts:[R`$y = 2e^{x^3}$`, R`$y = 2e^{3x^3}$`, R`$y = e^{x^3} + 1$`, R`$y = 2e^{-x^3}$`], c:0, sol:R`$\frac{dy}{y} = 3x^2 dx \Rightarrow \ln|y| = x^3 + C_1 \Rightarrow y = 2e^{x^3}$.`, casio:R`Thử $x=1.2$ vào <code>d/dx(y)|x=1.2 - 3*(1.2)^2*y(1.2) = 0</code> $\Rightarrow$ A.` }
+      ].forEach(t => add(2, 'PTVP', { q: t.q, opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio }));
+
+      // 2B: 7 câu Tính TPSR loại 1
+      [
+        { q:R`Tích phân $I = \int_{-\infty}^0 e^x\,dx$ bằng:`, opts:[R`$I = \lim_{a\to-\infty}[1-e^a] = 1$`, R`$I = \lim_{a\to-\infty}[e^a-1] = 1$`, R`$I = \lim_{a\to-\infty}[1-a] = +\infty$`, R`$I = \lim_{a\to-\infty}[a-1] = -\infty$`], c:0, sol:R`$\lim_{a\to-\infty} e^x|_a^0 = \lim_{a\to-\infty}(1-e^a) = 1$.`, casio:R`Thay $-\infty$ bằng $a=-1$, bấm $\int_{-1}^0 e^x dx \approx 0.6321$, khớp $1-e^{-1}$ ở A.` },
+        { q:R`Tích phân $I = \int_0^{+\infty} e^{-2x}\,dx$ bằng:`, opts:[R`$I = \lim_{a\to+\infty}\frac{1-e^{-2a}}{2} = \frac{1}{2}$`, R`$I = \lim_{a\to+\infty}\frac{e^{-2a}-1}{2} = -\frac{1}{2}$`, R`$I = \lim_{a\to+\infty}(1-e^{-2a}) = 1$`, R`$I = +\infty$`], c:0, sol:R`$\left.-\frac{1}{2}e^{-2x}\right|_0^a = \frac{1-e^{-2a}}{2} \to \frac{1}{2}$.`, casio:R`Chọn cận giả $a=3$, bấm $\int_0^3 e^{-2X}dX \approx 0.4987$, khớp biểu thức A tại $a=3$.` },
+        { q:R`Tích phân $I = \int_1^{+\infty} \frac{1}{x^2}\,dx$ bằng:`, opts:[R`$I = \lim_{a\to+\infty}\left(1 - \frac{1}{a}\right) = 1$`, R`$I = \lim_{a\to+\infty}\left(\frac{1}{a} - 1\right) = -1$`, R`$I = \lim_{a\to+\infty}\left(1 + \frac{1}{a}\right) = 1$`, R`$I = +\infty$`], c:0, sol:R`$\left.-\frac{1}{x}\right|_1^a = 1 - \frac{1}{a} \to 1$.`, casio:R`Chọn $a=5$, bấm $\int_1^5 \frac{1}{X^2}dX = 0.8$, khớp $1 - \frac{1}{5} = 0.8$ ở A.` },
+        { q:R`Tích phân $I = \int_1^{+\infty} \frac{1}{x^3}\,dx$ bằng:`, opts:[R`$\frac{1}{2}$`, R`$1$`, R`$\frac{1}{3}$`, R`$+\infty$`], c:0, sol:R`$\left.-\frac{1}{2x^2}\right|_1^{+\infty} = 0 - \left(-\frac{1}{2}\right) = \frac{1}{2}$.`, casio:R`Bấm $\int_1^{50} \frac{1}{X^3}dX \approx 0.4998 \to \frac{1}{2}$.` },
+        { q:R`Tích phân $I = \int_0^{+\infty} \frac{1}{1+x^2}\,dx$ bằng:`, opts:[R`$\frac{\pi}{2}$`, R`$\pi$`, R`$\frac{\pi}{4}$`, R`$+\infty$`], c:0, sol:R`$\left.\arctan x\right|_0^{+\infty} = \frac{\pi}{2} - 0 = \frac{\pi}{2}$.`, casio:R`Chế độ <strong>Radian</strong>: bấm $\int_0^{100} \frac{1}{1+X^2}dX \approx 1.5608 \approx \frac{\pi}{2}$.` },
+        { q:R`Tích phân $I = \int_1^{+\infty} \frac{1}{\sqrt{x}}\,dx$ bằng:`, opts:[R`$I = \lim_{a\to+\infty}(2\sqrt{a}-2) = +\infty$`, R`$I = \lim_{a\to+\infty}(2-2\sqrt{a}) = -\infty$`, R`$I = 2$`, R`$I = 1$`], c:0, sol:R`$\left.2\sqrt{x}\right|_1^a = 2\sqrt{a} - 2 \to +\infty$.`, casio:R`Chọn $a=4$, bấm $\int_1^4 \frac{1}{\sqrt{X}}dX = 2$, khớp $2\sqrt{4}-2 = 2$ ở A.` },
+        { q:R`Tích phân $I = \int_2^{+\infty} \frac{1}{x}\,dx$ bằng:`, opts:[R`$I = \lim_{a\to+\infty}(\ln a - \ln 2) = +\infty$`, R`$I = \ln 2$`, R`$I = \frac{1}{2}$`, R`$I = 0$`], c:0, sol:R`$\left.\ln x\right|_2^a = \ln a - \ln 2 \to +\infty$.`, casio:R`Chọn $a=5$, bấm $\int_2^5 \frac{1}{X}dX \approx 0.9163$, khớp $\ln 5 - \ln 2$ ở A.` }
+      ].forEach(t => add(2, 'Tính TPSR loại 1', { q: t.q, opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio }));
+
+      // 2C: 6 câu Tính TPSR loại 2
+      [
+        { q:R`Tích phân $I = \int_0^{\frac{\pi}{4}} \frac{1+\tan^2 x}{\tan^4 x}\,dx$ bằng:`, opts:[R`$I = \lim_{a\to 0^+}\left[-\frac{1}{3}\left(1-\frac{1}{\tan^3 a}\right)\right] = +\infty$`, R`$I = \lim_{a\to 0^+}\left[-\frac{1}{3}\left(1+\frac{1}{\tan^3 a}\right)\right] = -\infty$`, R`$I = \lim_{a\to 0^+}\left[-3\left(1-\frac{1}{\tan^3 a}\right)\right] = +\infty$`, R`$I = \lim_{a\to 0^+}\left[-3\left(1+\frac{1}{\tan^3 a}\right)\right] = -\infty$`], c:0, sol:R`Đặt $u=\tan x \Rightarrow \left.-\frac{1}{3u^3}\right|_{\tan a}^1 = -\frac{1}{3}\left(1-\frac{1}{\tan^3 a}\right) \to +\infty$.`, casio:R`<strong>Radian</strong>: chọn $a=\frac{\pi}{6}$, bấm $\int_{\pi/6}^{\pi/4} \dots \approx 1.3987$, khớp biểu thức trong $\lim$ của A.` },
+        { q:R`Tích phân $I = \int_0^1 \frac{1}{\sqrt{x}}\,dx$ bằng:`, opts:[R`$I = \lim_{a\to 0^+}(2 - 2\sqrt{a}) = 2$`, R`$I = \lim_{a\to 0^+}(2\sqrt{a} - 2) = -2$`, R`$I = 1$`, R`$I = +\infty$`], c:0, sol:R`$\left.2\sqrt{x}\right|_a^1 = 2 - 2\sqrt{a} \to 2$.`, casio:R`Chọn $a=0.25$, bấm $\int_{0.25}^1 \frac{1}{\sqrt{X}}dX = 1$, khớp $2 - 2\sqrt{0.25} = 1$ ở A.` },
+        { q:R`Tích phân $I = \int_0^1 \frac{1}{x^2}\,dx$ bằng:`, opts:[R`$I = \lim_{a\to 0^+}\left(\frac{1}{a}-1\right) = +\infty$`, R`$I = \lim_{a\to 0^+}\left(1-\frac{1}{a}\right) = -\infty$`, R`$I = 1$`, R`$I = 2$`], c:0, sol:R`$\left.-\frac{1}{x}\right|_a^1 = -1 + \frac{1}{a} \to +\infty$.`, casio:R`Chọn $a=0.2$, bấm $\int_{0.2}^1 \frac{1}{X^2}dX = 4$, khớp $\frac{1}{0.2}-1 = 4$ ở A.` },
+        { q:R`Tích phân $I = \int_0^1 \frac{1}{\sqrt[3]{x}}\,dx$ bằng:`, opts:[R`$\frac{3}{2}$`, R`$\frac{2}{3}$`, R`$3$`, R`$+\infty$`], c:0, sol:R`$\left.\frac{3}{2}x^{2/3}\right|_0^1 = \frac{3}{2}$.`, casio:R`Bấm $\int_{0.0001}^1 \frac{1}{\sqrt[3]{X}}dX \approx 1.497 \to \frac{3}{2}$.` },
+        { q:R`Tích phân $I = \int_0^2 \frac{1}{\sqrt{2-x}}\,dx$ bằng:`, opts:[R`$2\sqrt{2}$`, R`$\sqrt{2}$`, R`$4$`, R`$+\infty$`], c:0, sol:R`$\left.-2\sqrt{2-x}\right|_0^2 = 0 - (-2\sqrt{2}) = 2\sqrt{2}$.`, casio:R`Bấm $\int_0^{1.999} \frac{1}{\sqrt{2-X}}dX \approx 2.765 \to 2\sqrt{2} \approx 2.828$.` },
+        { q:R`Tích phân $I = \int_1^2 \frac{1}{(x-1)^2}\,dx$ bằng:`, opts:[R`$I = \lim_{a\to 1^+}\left(\frac{1}{a-1}-1\right) = +\infty$`, R`$I = 1$`, R`$I = -1$`, R`$I = 0$`], c:0, sol:R`$\left.-\frac{1}{x-1}\right|_a^2 = -1 + \frac{1}{a-1} \to +\infty$.`, casio:R`Chọn $a=1.2$, bấm $\int_{1.2}^2 \frac{1}{(X-1)^2}dX = 4$, khớp $\frac{1}{1.2-1}-1 = 4$ ở A.` }
+      ].forEach(t => add(2, 'Tính TPSR loại 2', { q: t.q, opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio }));
+
+      // 2D: 10 câu Xét hội tụ TPSR loại 1 & 2
+      [
+        { q:R`Tích phân $J = \int_1^{+\infty} \frac{x^\alpha}{x^3 + \ln^5 x}\,dx$ cùng tính hội tụ với:`, opts:[R`$\int_1^{+\infty}\frac{x^\alpha}{x^3}dx$`, R`$\int_1^{+\infty}\frac{x^\alpha}{x^8}dx$`, R`$\int_1^{+\infty}\frac{x^\alpha}{x^2}dx$`, R`$\int_1^{+\infty}\frac{x^\alpha}{\ln^5 x}dx$`], c:0, sol:R`Khi $x\to+\infty$, $\ln^5 x \ll x^3 \Rightarrow x^3+\ln^5 x \sim x^3$.`, casio:R`Cho $\alpha=1$, <code>CALC</code> tỷ số Đề/A tại $10^4, 10^5$ đều đứng yên tại $1$.` },
+        { q:R`Tìm $\alpha$ để $J = \int_1^{+\infty} \frac{x^\alpha}{x^3 + \ln^5 x}\,dx$ hội tụ:`, opts:[R`$\alpha < 7$`, R`$\alpha < 2$`, R`$\alpha < 5$`, R`$\alpha < 4$`], c:1, sol:R`$\int_1^{+\infty} \frac{1}{x^{3-\alpha}}dx$ hội tụ $\iff 3-\alpha > 1 \iff \alpha < 2$.`, casio:R`Nhập <code>X*f(X)</code>, <code>CALC X=10^4</code> với $\alpha=2$ ra $1$ (mốc biên), $\alpha=1$ tụt về $10^{-4} \Rightarrow \alpha < 2$.` },
+        { q:R`Tích phân $J = \int_1^{+\infty} \frac{x^\alpha}{x^3 + (\ln x + x)^4}\,dx$ hội tụ khi và chỉ khi:`, opts:[R`$\alpha < 3$`, R`$\alpha < 2$`, R`$\alpha < 1$`, R`$\alpha > 0$`], c:0, sol:R`Mẫu $\sim x^4 \Rightarrow \frac{1}{x^{4-\alpha}}$ hội tụ $\iff 4-\alpha > 1 \iff \alpha < 3$.`, casio:R`Gạch $\ln x$ còn $x^4$ đè $x^3 \Rightarrow 4-\alpha > 1 \Rightarrow \alpha < 3$.` },
+        { q:R`Tích phân $\int_2^{+\infty} \frac{x^4 + 2x}{\sqrt{x(x-1)(x-2)}}\,dx$ cùng tính hội tụ với:`, opts:[R`$\int_3^{+\infty}\frac{x^4}{\sqrt{x^3}}dx$`, R`$\int_3^{+\infty}\frac{x^4}{\sqrt{x}}dx$`, R`$\int_3^{+\infty}\frac{2x}{\sqrt{x}}dx$`, R`$\int_3^{+\infty}\frac{2x}{\sqrt{x^3}}dx$`], c:0, sol:R`Khi $x\to+\infty$, tử $\sim x^4$, mẫu $\sim \sqrt{x^3}$.`, casio:R`Bấm tỷ số Đề/A tại $10^4, 10^5$ đều ra $1$.` },
+        { q:R`Tích phân $\int_0^1 \frac{x^3+4x^2+3}{\sqrt[5]{(x+2)(1-x)}}\,dx$ cùng tính hội tụ với:`, opts:[R`$\int_0^1\frac{x^3}{\sqrt[5]{x+2}}dx$`, R`$\int_0^1\frac{4x^2}{\sqrt[5]{x+2}}dx$`, R`$\int_0^1\frac{x^3}{\sqrt[5]{(1-x)^2}}dx$`, R`$\int_0^1\frac{1}{\sqrt[5]{1-x}}dx$`], c:3, sol:R`Tại $x\to 1^-$, thay $x=1$ vào chỗ khác $0$ còn $\frac{8}{\sqrt[5]{3}}\frac{1}{\sqrt[5]{1-x}}$.`, casio:R`Bấm tỷ số Đề/D tại $x = 1 - 10^{-4}$ và $1 - 10^{-5}$ đều đứng yên ở $\approx 6.42$.` },
+        { q:R`Tích phân $J = \int_0^1 \frac{x}{\sqrt{x^\alpha(x+1)(2-x)}}\,dx$ hội tụ khi và chỉ khi:`, opts:[R`$\alpha < 4$`, R`$\alpha < 2$`, R`$\alpha < 6$`, R`$\alpha$ tùy ý`], c:0, sol:R`Khi $x\to 0^+$, $J \sim \int_0^1 \frac{dx}{x^{\alpha/2 - 1}}$, hội tụ $\iff \frac{\alpha}{2}-1 < 1 \iff \alpha < 4$.`, casio:R`Nhập <code>X*f(X)</code>, <code>CALC X=10^-3</code> với $\alpha=4$ ra hằng số $\approx 0.707$, $\alpha=3$ tụt về $0 \Rightarrow \alpha < 4$.` },
+        { q:R`Tích phân $J = \int_0^1 \frac{x^3}{\sqrt{\ln^\alpha(\tan x + 1)}}\,dx$ cùng tính hội tụ với:`, opts:[R`$\int_0^1\frac{1}{x^\alpha}dx$`, R`$\int_0^1\frac{x^2}{x^\alpha}dx$`, R`$\int_0^1\frac{x}{x^\alpha}dx$`, R`$\int_0^1\frac{x^3}{\sqrt{x^\alpha}}dx$`], c:3, sol:R`Khi $x\to 0^+$, $\ln(\tan x+1) \sim \tan x \sim x$.`, casio:R`<strong>Radian</strong>: cho $\alpha=1$, bấm Đề/D tại $x=10^{-4}, 10^{-5}$ đều ra $1$.` },
+        { q:R`Tìm $\alpha$ để $J = \int_0^1 \frac{x^3}{\sqrt{\ln^\alpha(\tan x + 1)}}\,dx$ hội tụ:`, opts:[R`$\alpha < 4$`, R`$\alpha < 6$`, R`$\alpha < 8$`, R`$\alpha$ tùy ý`], c:2, sol:R`$\frac{x^3}{x^{\alpha/2}} = \frac{1}{x^{\alpha/2 - 3}}$, hội tụ $\iff \frac{\alpha}{2}-3 < 1 \iff \alpha < 8$.`, casio:R`Mốc biên loại 2: $\frac{\alpha}{2}-3 = 1 \Rightarrow \alpha = 8$, phía hội tụ là $\alpha < 8$.` },
+        { q:R`Tích phân $\int_1^{+\infty} \frac{1}{x^p + 2x}\,dx$ hội tụ khi và chỉ khi:`, opts:[R`$p > 1$`, R`$p \ge 1$`, R`$p < 1$`, R`$p > 2$`], c:0, sol:R`Nếu $p>1$ thì mẫu $\sim x^p$ (hội tụ); nếu $p \le 1$ thì mẫu $\sim 2x$ (phân kỳ).`, casio:R`Loại 1: số mũ lớn nhất ở mẫu phải $> 1 \Rightarrow p > 1$.` },
+        { q:R`Tích phân $\int_0^1 \frac{\sin x}{x^\alpha}\,dx$ hội tụ khi và chỉ khi:`, opts:[R`$\alpha < 2$`, R`$\alpha < 1$`, R`$\alpha > 2$`, R`$\alpha \le 2$`], c:0, sol:R`Khi $x\to 0^+$, $\frac{\sin x}{x^\alpha} \sim \frac{1}{x^{\alpha-1}}$, hội tụ $\iff \alpha - 1 < 1 \iff \alpha < 2$.`, casio:R`<strong>Radian</strong>: thay $\sin x \sim x \Rightarrow \frac{1}{x^{\alpha-1}}$, loại 2 cần $\alpha - 1 < 1 \Rightarrow \alpha < 2$.` }
+      ].forEach(t => add(2, 'Xét hội tụ TPSR', { q: t.q, opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio }));
+
+      // ======================= PHẦN 3: 30 CÂU (10 CHÙM × 3 CÂU) =======================
+      const addP3Group = (sub, gId, gTitle, ctx, q1, q2, q3) => {
+        [q1, q2, q3].forEach((item, idx) => {
+          add(3, sub, {
+            groupId: gId, groupTitle: `${gTitle} (${idx+1}/3)`, groupContext: ctx,
+            q: item.q, opts: item.opts, correct: item.c, sol: item.sol, casio: item.casio
+          });
+        });
+      };
+
+      // 5 chùm Cực trị tự do
+      addP3Group('Cực trị tự do', 'p3-td1', 'Cực trị tự do', R`Cho hàm hai biến $f(x;y) = x^3 + y^3 - 9xy + 5$.`,
+        { q:R`Vi phân toàn phần $df(x;y)$ là:`, opts:[R`$(3x^2-9y)dx+(3y^2-9x)dy$`, R`$-(3x^2-9y)dx-(3y^2-9x)dy$`, R`$(3x^2-9x)dx+(3y^2-9y)dy$`, R`$(3x^2-9)dx-(3y^2-9x)dy$`], c:0, sol:R`$f'_x=3x^2-9y, f'_y=3y^2-9x$.`, casio:R`Gán $x=2, y=3$, bấm <code>d/dx</code> theo $x$ ra $-15$, theo $y$ ra $9 \Rightarrow$ khớp A.` },
+        { q:R`Các điểm dừng của $f(x;y)$ là:`, opts:[R`$(3;0), (-3;0)$`, R`$(0;0), (-3;-3)$`, R`$(0;3), (0;-3)$`, R`$(0;0), (3;3)$`], c:3, sol:R`Giải $3x^2-9y=0, 3y^2-9x=0 \Rightarrow (0;0)$ và $(3;3)$.`, casio:R`<code>CALC</code> $(0;0)$ và $(3;3)$ vào $3X^2-9Y$ đều bằng $0$.` },
+        { q:R`Khẳng định đúng về cực trị:`, opts:[R`Cực đại tại $(0;0)$`, R`Cực tiểu tại $(0;0)$`, R`Cực tiểu tại $(3;3)$`, R`Cực đại tại $(3;3)$`], c:2, sol:R`Tại $(3;3)$: $\Delta = 243>0, A=18>0 \Rightarrow$ Cực tiểu.`, casio:R`Khuôn dính $xy$: bỏ $(0;0)$. <code>CALC</code> $f(0;0)=5$, $f(3;3)=-22 < 5 \Rightarrow$ <strong>Cực tiểu tại $(3;3)$</strong>.` }
+      );
+      addP3Group('Cực trị tự do', 'p3-td2', 'Cực trị tự do', R`Cho hàm hai biến $f(x;y) = -x^3 - y^3 + 9xy + 5$.`,
+        { q:R`Vi phân toàn phần $df(x;y)$ là:`, opts:[R`$-(3x^2-9y)dx-(3y^2-9x)dy$`, R`$-(3x^2-9y)dx+(3y^2-9x)dy$`, R`$(3x^2-9y)dx-(3y^2-9x)dy$`, R`$(3x^2-9y)dx+(3y^2-9x)dy$`], c:0, sol:R`$f'_x=-3x^2+9y, f'_y=-3y^2+9x$.`, casio:R`Gán $x=2, y=3 \Rightarrow f'_x=15, f'_y=-9 \Rightarrow$ khớp A.` },
+        { q:R`Các điểm dừng của $f(x;y)$ là:`, opts:[R`$(0;0), (3;3)$`, R`$(0;3), (0;-3)$`, R`$(3;0), (-3;0)$`, R`$(0;0), (-3;-3)$`], c:0, sol:R`Giải $-3x^2+9y=0, -3y^2+9x=0 \Rightarrow (0;0), (3;3)$.`, casio:R`<code>CALC</code> $(0;0)$ và $(3;3)$ vào $-3X^2+9Y$ đều ra $0$.` },
+        { q:R`Khẳng định đúng về cực trị:`, opts:[R`Cực tiểu tại $(0;0)$`, R`Cực tiểu tại $(3;3)$`, R`Cực đại tại $(3;0)$`, R`Cực đại tại $(3;3)$`], c:3, sol:R`Tại $(3;3)$: $\Delta=243>0, A=-18<0 \Rightarrow$ Cực đại.`, casio:R`Bỏ $(0;0)$. <code>CALC</code> $f(3;3)=32 > f(0;0)=5 \Rightarrow$ <strong>Cực đại tại $(3;3)$</strong>.` }
+      );
+      addP3Group('Cực trị tự do', 'p3-td3', 'Cực trị tự do', R`Cho hàm hai biến $f(x;y) = x^3 + y^3 - 6xy + 4$.`,
+        { q:R`Vi phân toàn phần $df(x;y)$ là:`, opts:[R`$-(3x^2-6y)dx-(3y^2-6x)dy$`, R`$(3x^2-6y)dx-(3y^2-6x)dy$`, R`$-(3x^2-6y)dx+(3y^2-6x)dy$`, R`$(3x^2-6y)dx+(3y^2-6x)dy$`], c:3, sol:R`$f'_x=3x^2-6y, f'_y=3y^2-6x$.`, casio:R`Gán $x=2, y=3 \Rightarrow f'_x=-6, f'_y=15 \Rightarrow$ khớp D.` },
+        { q:R`Các điểm dừng của $f(x;y)$ là:`, opts:[R`$(0;2), (0;-2)$`, R`$(0;0), (2;2)$`, R`$(0;0), (-2;-2)$`, R`$(2;0), (-2;0)$`], c:1, sol:R`Giải $3x^2-6y=0, 3y^2-6x=0 \Rightarrow (0;0), (2;2)$.`, casio:R`<code>CALC</code> $(2;2)$ vào $3X^2-6Y = 0 \Rightarrow$ B.` },
+        { q:R`Khẳng định đúng về cực trị:`, opts:[R`Cực đại tại $(2;2)$`, R`Cực đại tại $(0;0)$`, R`Cực tiểu tại $(2;2)$`, R`Cực tiểu tại $(0;0)$`], c:2, sol:R`Tại $(2;2)$: $\Delta=108>0, A=12>0 \Rightarrow$ Cực tiểu.`, casio:R`Bỏ $(0;0)$. $f(2;2)=-4 < f(0;0)=4 \Rightarrow$ <strong>Cực tiểu tại $(2;2)$</strong>.` }
+      );
+      addP3Group('Cực trị tự do', 'p3-td4', 'Cực trị tự do', R`Cho hàm hai biến $f(x;y) = -x^3 + y^3 + 3x^2 + 24x + 9y^2 + 24y + 3$.`,
+        { q:R`Vi phân toàn phần $df(x;y)$ là:`, opts:[R`$-(x^2-2x-8)dx+(y^2+6y+8)dy$`, R`$3(x^2-2x-8)dx-3(y^2+6y+8)dy$`, R`$-3(x^2+2x-8)dx+3(y^2+6y+8)dy$`, R`$-3(x^2-2x-8)dx+3(y^2+6y+8)dy$`], c:3, sol:R`$f'_x=-3(x^2-2x-8), f'_y=3(y^2+6y+8)$.`, casio:R`Gán $x=2, y=3 \Rightarrow f'_x=24, f'_y=105 \Rightarrow$ khớp D.` },
+        { q:R`Các điểm dừng của $f(x;y)$ là:`, opts:[R`$(4;-2),(4;4),(-2;-2),(-2;4)$`, R`$(4;2),(4;-4),(-2;2),(-2;-4)$`, R`$(-4;-2),(-4;-4),(-2;-2),(-2;-4)$`, R`$(4;-2),(4;-4),(-2;-2),(-2;-4)$`], c:3, sol:R`$x\in\{4;-2\}, y\in\{-2;-4\} \Rightarrow$ 4 điểm ở D.`, casio:R`Bấm <code>MENU 9 → 2 → 2</code> giải 2 PT bậc 2 rồi ghép cặp.` },
+        { q:R`Khẳng định đúng về cực trị:`, opts:[R`CT tại $(-2;-4)$, CĐ tại $(4;-4)$`, R`CĐ tại $(4;-4)$, CT tại $(-2;-2)$`, R`CĐ tại $(4;-2)$, CT tại $(-2;-2)$`, R`CĐ tại $(-2;-2)$, CT tại $(4;-4)$`], c:1, sol:R`$(4;-4)$: $A=-18, C=-6$ (CĐ); $(-2;-2)$: $A=18, C=6$ (CT).`, casio:R`Tách biến 4 điểm: <code>CALC</code> $f$ ra cao nhất $67$ tại $(4;-4)$ (CĐ), thấp nhất $-45$ tại $(-2;-2)$ (CT).` }
+      );
+      addP3Group('Cực trị tự do', 'p3-td5', 'Cực trị tự do', R`Cho hàm hai biến $f(x;y) = -x^2 + y^3 - 4x - 3y + 2$.`,
+        { q:R`Vi phân toàn phần $df(x;y)$ là:`, opts:[R`$(x+2)dx-(y^2-1)dy$`, R`$-(2x+4)dx+(3y^2-3)dy$`, R`$(2x+4)dx+(3y^2-3)dy$`, R`$(-x-2)dx+(y^2-1)dy$`], c:1, sol:R`$f'_x=-2x-4, f'_y=3y^2-3$.`, casio:R`Hệ số bậc cao: $-2x$ và $+3y^2 \Rightarrow$ B.` },
+        { q:R`Các điểm dừng của $f(x;y)$ là:`, opts:[R`$(2;1), (2;-1)$`, R`$(1;2), (-1;2)$`, R`$(-2;1), (-2;-1)$`, R`$(1;-2), (-1;-2)$`], c:2, sol:R`$x=-2, y=\pm 1 \Rightarrow (-2;1), (-2;-1)$.`, casio:R`$-2x-4=0 \Rightarrow x=-2 \Rightarrow$ duy nhất C.` },
+        { q:R`Khẳng định đúng về cực trị:`, opts:[R`CT tại $(-2;1)$`, R`CĐ tại $(-2;1)$`, R`CT tại $(-2;-1)$`, R`CĐ tại $(-2;-1)$`], c:3, sol:R`$A=-2<0, C=6y \Rightarrow$ tại $(-2;-1)$ có $C=-6<0 \Rightarrow$ CĐ.`, casio:R`Tách biến 2 điểm: hệ số $x^2$ âm $\to$ chỉ có CĐ; $f(-2;-1)=8 > f(-2;1)=4 \Rightarrow$ D.` }
+      );
+
+      // 5 chùm Lagrange
+      addP3Group('Cực trị Lagrange', 'p3-lg1', 'Lagrange', R`Cho $z = 2x+y+3$, ĐK $\varphi = 5-x^2-y^2=0$, $L = (2x+y+3)+\lambda(5-x^2-y^2)$.`,
+        { q:R`Các điểm dừng của $L(x;y)$ thỏa ĐK là:`, opts:[R`$(2;-1), (-2;1)$`, R`$(2;1), (-2;1)$`, R`$(2;1), (-2;-1)$`, R`$(1;2), (-1;-2)$`], c:2, sol:R`$\lambda=\pm\frac{1}{2} \Rightarrow (2;1), (-2;-1)$.`, casio:R`Đường tròn: tọa độ tỉ lệ $(2;1) \Rightarrow (2;1)$ và $(-2;-1)$.` },
+        { q:R`Vi phân cấp hai $d^2L$ là:`, opts:[R`$-2\lambda dx^2 - 2\lambda dy^2$`, R`$\lambda dx^2 + \lambda dy^2$`, R`$2\lambda dx^2 + 2\lambda dy^2$`, R`$-\lambda dx^2 - \lambda dy^2$`], c:0, sol:R`$L''_{xx}=-2\lambda, L''_{xy}=0, L''_{yy}=-2\lambda$.`, casio:R`Nhân đôi hệ số $-\lambda$ của $x^2, y^2 \Rightarrow -2\lambda dx^2 - 2\lambda dy^2$.` },
+        { q:R`Kết luận cực trị đúng là:`, opts:[R`CĐ tại $(-2;-1)$, CT tại $(2;1)$`, R`CĐ tại $(2;-1)$, CT tại $(-2;1)$`, R`CĐ tại $(2;1)$, CT tại $(-2;-1)$`, R`CĐ tại $(1;2)$, CT tại $(-1;-2)$`], c:2, sol:R`$z(2;1)=8$ (CĐ), $z(-2;-1)=-2$ (CT).`, casio:R`Thay thẳng vào $z$: $z(2;1)=8 > z(-2;-1)=-2 \Rightarrow$ C.` }
+      );
+      addP3Group('Cực trị Lagrange', 'p3-lg2', 'Lagrange', R`Cho $z = x+3y+2$, ĐK $\varphi = 10-x^2-y^2=0$, $L = (x+3y+2)+\lambda(10-x^2-y^2)$.`,
+        { q:R`Các điểm dừng của $L(x;y)$ thỏa ĐK là:`, opts:[R`$(1;3), (-1;-3)$`, R`$(1;-3), (-1;3)$`, R`$(1;-3), (3;-1)$`, R`$(1;3), (-1;3)$`], c:0, sol:R`$\lambda=\pm\frac{1}{2} \Rightarrow (1;3), (-1;-3)$.`, casio:R`Đường tròn: tọa độ tỉ lệ $(1;3) \Rightarrow (1;3)$ và $(-1;-3)$.` },
+        { q:R`Vi phân cấp hai $d^2L$ là:`, opts:[R`$2\lambda dx^2 + 2\lambda dy^2$`, R`$-2\lambda dx^2 - 2\lambda dy^2$`, R`$-\lambda dx^2 - 2\lambda dy^2$`, R`$\lambda dx^2 + \lambda dy^2$`], c:1, sol:R`$L''_{xx}=-2\lambda, L''_{yy}=-2\lambda$.`, casio:R`Nhân đôi hệ số $-\lambda$ của $x^2, y^2 \Rightarrow$ B.` },
+        { q:R`Kết luận cực trị đúng là:`, opts:[R`CĐ tại $(-1;-3)$, CT tại $(1;3)$`, R`CĐ tại $(1;3)$, CT tại $(1;-3)$`, R`CĐ tại $(1;3)$, CT tại $(-1;-3)$`, R`CĐ tại $(1;-3)$, CT tại $(1;3)$`], c:2, sol:R`$z(1;3)=12$ (CĐ), $z(-1;-3)=-8$ (CT).`, casio:R`Thay vào $z$: $12 > -8 \Rightarrow$ CĐ tại $(1;3)$, CT tại $(-1;-3)$.` }
+      );
+      addP3Group('Cực trị Lagrange', 'p3-lg3', 'Lagrange', R`Cho $z = 3x+4y-1$, ĐK $\varphi = 25-x^2-y^2=0$, $L = (3x+4y-1)+\lambda(25-x^2-y^2)$.`,
+        { q:R`Các điểm dừng của $L(x;y)$ thỏa ĐK là:`, opts:[R`$(3;4), (-3;-4)$`, R`$(4;3), (-4;-3)$`, R`$(3;-4), (-3;4)$`, R`$(3;4), (-3;4)$`], c:0, sol:R`$\lambda = \pm\frac{1}{2} \Rightarrow (3;4), (-3;-4)$.`, casio:R`Đường tròn: tọa độ tỉ lệ $(3;4) \Rightarrow (3;4)$ và $(-3;-4)$.` },
+        { q:R`Vi phân cấp hai $d^2L$ là:`, opts:[R`$-2\lambda dx^2 - 2\lambda dy^2$`, R`$2\lambda dx^2 + 2\lambda dy^2$`, R`$-\lambda dx^2 - \lambda dy^2$`, R`$-2\lambda dx^2 + 2\lambda dxdy - 2\lambda dy^2$`], c:0, sol:R`$L''_{xx}=-2\lambda, L''_{xy}=0, L''_{yy}=-2\lambda$.`, casio:R`Nhân đôi bậc 2, không có $xy \Rightarrow$ A.` },
+        { q:R`Kết luận cực trị đúng là:`, opts:[R`CĐ tại $(3;4)$, CT tại $(-3;-4)$`, R`CĐ tại $(-3;-4)$, CT tại $(3;4)$`, R`CĐ tại $(4;3)$, CT tại $(-4;-3)$`, R`CT tại cả $(3;4)$ và $(-3;-4)$`], c:0, sol:R`$z(3;4)=24$ (CĐ), $z(-3;-4)=-26$ (CT).`, casio:R`Thay vào $z$: $24 > -26 \Rightarrow$ A.` }
+      );
+      addP3Group('Cực trị Lagrange', 'p3-lg4', 'Lagrange', R`Cho $z = x^2+4y^2$, ĐK $\varphi = xy+2=0$, $L = (x^2+4y^2)+\lambda(xy+2)$.`,
+        { q:R`Các điểm dừng của $L(x;y)$ thỏa ĐK là:`, opts:[R`$(1;-2), (-1;2)$`, R`$(1;-2), (2;-1)$`, R`$(1;-1), (-2;1)$`, R`$(-2;1), (2;-1)$`], c:3, sol:R`$\lambda=4, x=-2y \Rightarrow (-2;1)$ và $(2;-1)$.`, casio:R`Loại C (không thỏa $xy=-2$). Check $(1;-2)$ thấy $L'_y \ne 0 \Rightarrow$ loại A, B $\Rightarrow$ D.` },
+        { q:R`Vi phân cấp hai $d^2L$ là:`, opts:[R`$(2x+\lambda y)dx^2+(8y+\lambda x)dy^2$`, R`$2dx^2 + 2\lambda dxdy + 8dy^2$`, R`$dx^2 + \lambda dxdy + 4dy^2$`, R`$2dx^2 + \lambda dxdy + 8dy^2$`], c:1, sol:R`$L''_{xx}=2, L''_{xy}=\lambda, L''_{yy}=8 \Rightarrow 2dx^2+2\lambda dxdy+8dy^2$.`, casio:R`Nhân đôi hệ số $x^2 (1\to 2)$, $xy (\lambda\to 2\lambda)$, $y^2 (4\to 8) \Rightarrow$ B.` },
+        { q:R`Kết luận cực trị đúng là:`, opts:[R`CĐ tại $(-2;1)$, CT tại $(1;-2)$`, R`CT tại $(-2;1)$ và $(2;-1)$`, R`CĐ tại $(-2;1)$ và $(2;-1)$`, R`CĐ tại $(1;-2)$, CT tại $(-1;2)$`], c:1, sol:R`Với $\lambda=4$: $d^2L > 0 \Rightarrow$ Cực tiểu tại cả 2 điểm.`, casio:R`Điểm hàng xóm: chọn $x=-2.1 \Rightarrow y=\frac{2}{2.1}$, bấm $z \approx 8.038 > 8 \Rightarrow$ <strong>Cực tiểu</strong>.` }
+      );
+      addP3Group('Cực trị Lagrange', 'p3-lg5', 'Lagrange', R`Cho $z = x^2+9y^2$, ĐK $\varphi = xy-3=0$, $L = (x^2+9y^2)+\lambda(xy-3)$.`,
+        { q:R`Các điểm dừng của $L(x;y)$ thỏa ĐK là:`, opts:[R`$(3;1), (-3;-1)$`, R`$(1;3), (-1;-3)$`, R`$(3;-1), (-3;1)$`, R`$(3;1), (-3;1)$`], c:0, sol:R`$2x+\lambda y=0, 18y+\lambda x=0, xy=3 \Rightarrow \lambda=-6 \Rightarrow (3;1), (-3;-1)$.`, casio:R`Lọc $xy=3$ loại C, D. Check $(3;1)$: $\lambda=-6$, bấm <code>d/dx(L)</code> theo $y$ tại $1$ ra $0 \Rightarrow$ A.` },
+        { q:R`Vi phân cấp hai $d^2L$ là:`, opts:[R`$2dx^2 + 2\lambda dxdy + 18dy^2$`, R`$2dx^2 + \lambda dxdy + 18dy^2$`, R`$dx^2 + 2\lambda dxdy + 9dy^2$`, R`$2dx^2 - 2\lambda dxdy + 18dy^2$`], c:0, sol:R`$L''_{xx}=2, L''_{xy}=\lambda, L''_{yy}=18$.`, casio:R`Nhân đôi $1 \to 2$, $\lambda \to 2\lambda$, $9 \to 18 \Rightarrow$ A.` },
+        { q:R`Kết luận cực trị đúng là:`, opts:[R`CT tại $(3;1)$ và $(-3;-1)$`, R`CĐ tại $(3;1)$ và $(-3;-1)$`, R`CĐ tại $(3;1)$, CT tại $(-3;-1)$`, R`CT tại $(1;3)$ và $(-1;-3)$`], c:0, sol:R`Cả 2 điểm cho $z=18$, $d^2L = 2(dx-3dy)^2 > 0$ trên $dx+3dy=0 \Rightarrow$ CT.`, casio:R`Điểm hàng xóm: chọn $x=3.1 \Rightarrow y=\frac{3}{3.1}$, bấm $z \approx 18.03 > 18 \Rightarrow$ <strong>Cực tiểu</strong>.` }
+      );
+
+      // ======================= PHẦN 4: 30 CÂU =======================
+      // 4A1: 6 câu Bội 2 miền đã biết
+      [
+        { q:R`Tính $I = \iint_D xe^{xy}\,dxdy$, $D = [0;1]\times[0;2]$.`, opts:[R`$\frac{e^2-1}{2}$`, R`$\frac{e^2-3}{2}$`, R`$e^2-3$`, R`$\frac{e^2+1}{2}$`], c:1, sol:R`$\int_0^1 (e^{2x}-1)dx = \frac{e^2-3}{2}$.`, casio:R`1 dòng trong: $e^{2x}-1$. Bấm Casio $\int_0^1 (e^{2X}-1)dX \approx 2.1945 \Rightarrow$ B.` },
+        { q:R`Tính $I = \iint_D (10x^2y - 4xy + 3y^2)\,dxdy$, $D: 0\le x\le 2, 0\le y\le x$.`, opts:[R`$36$`, R`$24$`, R`$60$`, R`$28$`], c:3, sol:R`Lớp trong: $5x^4-x^3$. Lớp ngoài $\int_0^2 (5x^4-x^3)dx = 28$.`, casio:R`Bấm $\int_0^2 (5X^4 - X^3)dX = 28$.` },
+        { q:R`Tính $I = \iint_D 12xy\,dxdy$, $D: 0\le y\le 1, y^2\le x\le 2-y$.`, opts:[R`$9$`, R`$\frac{13}{2}$`, R`$\frac{9}{2}$`, R`$-\frac{9}{2}$`], c:2, sol:R`Lớp trong theo $x$: $6y(2-y)^2 - 6y^5$. Lớp ngoài $\int_0^1 \dots dy = \frac{9}{2}$.`, casio:R`Bấm $\int_0^1 (6X(2-X)^2 - 6X^5)dX = 4.5 = \frac{9}{2}$.` },
+        { q:R`Tính $I = \int_1^3 dy \int_0^2 (2x+3y)\,dx$.`, opts:[R`$33$`, R`$31$`, R`$34$`, R`$32$`], c:3, sol:R`Lớp trong: $4+6y$. Lớp ngoài $\int_1^3 (4+6y)dy = 32$.`, casio:R`Bấm $\int_1^3 (4+6X)dX = 32$.` },
+        { q:R`Tính $I = \int_0^1 dx \int_{x^2}^x (2x+3y)\,dy$.`, opts:[R`$\frac{11}{15}$`, R`$-\frac{11}{30}$`, R`$-\frac{11}{15}$`, R`$\frac{11}{30}$`], c:3, sol:R`Lớp trong: $2x(x-x^2)+\frac{3}{2}(x^2-x^4)$. Lớp ngoài $= \frac{11}{30}$.`, casio:R`Bấm $\int_0^1 (2X(X-X^2)+1.5(X^2-X^4))dX = \frac{11}{30}$.` },
+        { q:R`Tính $I = \int_0^2 dx \int_0^1 (3x^2 + 2y)\,dy$.`, opts:[R`$10$`, R`$8$`, R`$12$`, R`$6$`], c:0, sol:R`Lớp trong theo $y$: $3x^2 + 1$. Lớp ngoài $\int_0^2 (3x^2+1)dx = 8+2 = 10$.`, casio:R`Bấm $\int_0^2 (3X^2+1)dX = 10$.` }
+      ].forEach(t => add(4, 'Bội 2 — Miền đã biết', { q: t.q, opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio }));
+
+      // 4A2: 5 câu Bội 2 miền chưa biết
+      [
+        { q:R`Tính $I = \iint_D x\,dxdy$, $D$ giới hạn bởi $y=2x^2$ và $y=4x$.`, opts:[R`$\frac{8}{3}$`, R`$-\frac{8}{3}$`, R`$\frac{16}{3}$`, R`$\frac{4}{3}$`], c:0, sol:R`Giao điểm $x=0, 2$; $I = \int_0^2 x(4x-2x^2)dx = \frac{8}{3}$.`, casio:R`Giải <code>MENU 9</code> ra $0, 2$; thử $x=1$: $4>2$. Bấm $\int_0^2 X(4X-2X^2)dX = \frac{8}{3}$.` },
+        { q:R`Tính $I = \iint_D y\,dxdy$, $D$ giới hạn bởi $x=y^2$ và $x=y+2$.`, opts:[R`$\frac{9}{2}$`, R`$\frac{27}{4}$`, R`$\frac{9}{4}$`, R`$-\frac{9}{4}$`], c:2, sol:R`Giao điểm $y=-1, 2$; $I = \int_{-1}^2 y(y+2-y^2)dy = \frac{9}{4}$.`, casio:R`Bấm $\int_{-1}^2 X(X+2-X^2)dX = \frac{9}{4}$.` },
+        { q:R`Chuyển $I = \iint_D f(x,y)\,dxdy$ với $D$ giới hạn bởi $y=0, y=2x-1, x=1, x=4$ thành tích phân lặp:`, opts:[R`$\int_0^7 dx\int_1^4 f\,dy$`, R`$\int_0^{2x-1} dx\int_1^4 f\,dy$`, R`$\int_1^4 dy\int_0^{2x-1} f\,dx$`, R`$\int_1^4 dx\int_0^{2x-1} f\,dy$`], c:3, sol:R`$1 \le x \le 4, 0 \le y \le 2x-1$.`, casio:R`Cận ngoài $x\in[1;4]$ là số, cận trong $y\in[0; 2x-1] \Rightarrow$ D.` },
+        { q:R`Tính $I = \iint_D 2x\,dxdy$, $D$ giới hạn bởi $y=x^2$ và $y=x$.`, opts:[R`$\frac{1}{6}$`, R`$\frac{1}{3}$`, R`$\frac{1}{12}$`, R`$\frac{1}{2}$`], c:0, sol:R`Giao điểm $x=0, 1$; $I = \int_0^1 2x(x-x^2)dx = \frac{1}{6}$.`, casio:R`Bấm $\int_0^1 2X(X-X^2)dX = \frac{1}{6}$.` },
+        { q:R`Tính $I = \iint_D 6y\,dxdy$, $D$ giới hạn bởi $x=0, y=0, x+y=1$.`, opts:[R`$1$`, R`$2$`, R`$\frac{1}{2}$`, R`$3$`], c:0, sol:R`$0\le x\le 1, 0\le y\le 1-x$. Lớp trong $3(1-x)^2$. Lớp ngoài $\int_0^1 3(1-x)^2 dx = 1$.`, casio:R`Bấm $\int_0^1 3(1-X)^2 dX = 1$.` }
+      ].forEach(t => add(4, 'Bội 2 — Miền chưa biết', { q: t.q, opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio }));
+
+      // 4A3: 5 câu Đổi thứ tự tích phân
+      [
+        { q:R`Đổi thứ tự $\int_0^1 dx \int_{x^3}^{\sqrt{x}} f(x;y)\,dy$:`, opts:[R`$\int_0^1 dy \int_{y^2}^{\sqrt[3]{y}} f\,dx$`, R`$\int_0^1 dy \int_{\sqrt{y}}^{y^3} f\,dx$`, R`$\int_0^1 dy \int_{\sqrt[3]{y}}^{y^2} f\,dx$`, R`$\int_0^1 dy \int_{y^3}^{\sqrt{y}} f\,dx$`], c:0, sol:R`$y^2 \le x \le \sqrt[3]{y}, 0\le y\le 1$.`, casio:R`Lấy $(0.8; 0.55)$ từ đề: chỉ A thỏa $0.55^2 < 0.8 < \sqrt[3]{0.55}$.` },
+        { q:R`Đổi thứ tự $\int_0^2 dy \int_{y^2}^{2y} f(x;y)\,dx$:`, opts:[R`$\int_0^2 dx \int_{x/2}^{\sqrt{x}} f\,dy$`, R`$\int_0^4 dx \int_{x/2}^{\sqrt{x}} f\,dy$`, R`$\int_0^4 dx \int_{\sqrt{x}}^{x/2} f\,dy$`, R`$\int_0^4 dx \int_{x^2}^{2x} f\,dy$`], c:1, sol:R`$0\le x\le 4, x/2 \le y \le \sqrt{x}$.`, casio:R`Chọn $y=1.8 \Rightarrow x=3.5$: loại A ($3.5>2$), C (ngược cận), D ($3.5^2>1.8$) $\Rightarrow$ B.` },
+        { q:R`Đổi thứ tự $\int_0^1 dy \int_0^y f(x,y)\,dx$:`, opts:[R`$\int_0^1 dx \int_0^x f\,dy$`, R`$\int_0^1 dx \int_x^1 f\,dy$`, R`$\int_0^y dx \int_0^1 f\,dy$`, R`$\int_0^1 dx \int_1^x f\,dy$`], c:1, sol:R`$0\le x\le 1, x\le y\le 1$.`, casio:R`Chọn $y=0.8 \Rightarrow x=0.3$: chỉ B thỏa $0.3 < 0.8 < 1$.` },
+        { q:R`Đổi thứ tự $\int_0^1 dy \int_y^1 f(x,y)\,dx$:`, opts:[R`$\int_0^1 dx \int_0^x f\,dy$`, R`$\int_0^1 dx \int_x^0 f\,dy$`, R`$\int_0^1 dx \int_x^1 f\,dy$`, R`$\int_y^1 dx \int_0^1 f\,dy$`], c:0, sol:R`$0\le x\le 1, 0\le y\le x$.`, casio:R`Chọn $y=0.3 \Rightarrow x=0.8$: chỉ A thỏa $0 < 0.3 < 0.8$.` },
+        { q:R`Đổi thứ tự $\int_0^2 dx \int_0^{2-x} f(x;y)\,dy$:`, opts:[R`$\int_0^2 dy \int_0^{2-y} f\,dx$`, R`$\int_0^2 dy \int_{2-y}^2 f\,dx$`, R`$\int_0^2 dy \int_0^y f\,dx$`, R`$\int_0^{2-y} dy \int_0^2 f\,dx$`], c:0, sol:R`Tam giác $x\ge 0, y\ge 0, x+y\le 2 \Rightarrow 0\le y\le 2, 0\le x\le 2-y$.`, casio:R`Chọn $x=0.3 \Rightarrow y=0.5$: chỉ A thỏa $0 < 0.3 < 1.5$ (B ngược, C loại $0.3<0.5$ nhưng thử $(1.5; 0.2)$ loại C).` }
+      ].forEach(t => add(4, 'Đổi thứ tự tích phân', { q: t.q, opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio }));
+
+      // 4B1: 5 câu TP Đường loại 1
+      [
+        { q:R`Tính $I = \int_C (x+2y)\,dl$, $C$ là đoạn thẳng nối $A(1;2)$ và $B(4;6)$.`, opts:[R`$\frac{21}{2}$`, R`$105$`, R`$-\frac{105}{2}$`, R`$\frac{105}{2}$`], c:3, sol:R`$\Delta x=3, \Delta y=4, L=5$. $I = \int_0^1 [(1+3t)+2(2+4t)]\cdot 5\,dt = \frac{105}{2}$.`, casio:R`Bấm $\int_0^1 (((1+3X)+2(2+4X))\times 5)\,dX = \frac{105}{2}$.` },
+        { q:R`Tính $I = \int_C x\,dl$, $C$ là cung parabol $y = \frac{x^2}{2}, 0\le x\le \sqrt{3}$.`, opts:[R`$\frac{8}{3}$`, R`$\frac{7}{3}$`, R`$\frac{3}{2}$`, R`$7$`], c:1, sol:R`$y'=x \Rightarrow dl=\sqrt{1+x^2}dx \Rightarrow I = \frac{7}{3}$.`, casio:R`Bấm $\int_0^{\sqrt{3}} (X\sqrt{1+X^2})\,dX = \frac{7}{3}$.` },
+        { q:R`Tính $I = \int_C xy\,dl$, $C$ là phần đường tròn $x^2+y^2=4$ với $x\ge 0, y\ge 0$.`, opts:[R`$4$`, R`$2$`, R`$8$`, R`$2\pi$`], c:0, sol:R`$R=2, t\in[0;\pi/2], dl=2dt \Rightarrow \int_0^{\pi/2} 8\cos t\sin t\,dt = 4$.`, casio:R`<strong>Radian</strong>: bấm $\int_0^{\pi/2} (2\cos X\cdot 2\sin X\cdot 2)\,dX = 4$.` },
+        { q:R`Tính $I = \int_L \frac{2x+3y}{\sqrt{1-4y}}\,dl$, với $L: y = -x^2, 1\le x\le 2$.`, opts:[R`$-4$`, R`$-5$`, R`$5$`, R`$4$`], c:0, sol:R`$dl = \sqrt{1+4x^2}dx$ triệt tiêu mẫu $\Rightarrow \int_1^2 (2x-3x^2)dx = -4$.`, casio:R`Bấm $\int_1^2 \frac{2X-3X^2}{\sqrt{1+4X^2}}\sqrt{1+(-2X)^2}\,dX = -4$ (nhớ ngoặc $(-2X)^2$).` },
+        { q:R`Tính $I = \int_C y\,dl$, $C$ là nửa trên đường tròn $x^2+y^2=9$ ($y\ge 0$).`, opts:[R`$9$`, R`$18$`, R`$9\pi$`, R`$18\pi$`], c:1, sol:R`$R=3, t\in[0;\pi], dl=3dt \Rightarrow \int_0^\pi (3\sin t)\cdot 3\,dt = 18$.`, casio:R`<strong>Radian</strong>: bấm $\int_0^\pi (3\sin X \times 3)\,dX = 18$.` }
+      ].forEach(t => add(4, 'TP Đường loại 1', { q: t.q, opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio }));
+
+      // 4B2: 4 câu TP Đường loại 2
+      [
+        { q:R`Tính $I = \int_{AB} (x+y)dx + 2x\,dy$ theo $y=2x-1$ đi từ $A(1;1)$ đến $B(3;5)$.`, opts:[R`$26$`, R`$52$`, R`$-6$`, R`$-26$`], c:0, sol:R`$dy=2dx \Rightarrow \int_1^3 (7x-1)dx = 26$.`, casio:R`Bấm $\int_1^3 ((X+(2X-1)) + 2X\times 2)\,dX = 26$.` },
+        { q:R`Tính $I = \int_{OA} (x^2+2y)dx + xy\,dy$ theo $y=x^2$ đi từ $O(0;0)$ đến $A(1;1)$.`, opts:[R`$-\frac{7}{5}$`, R`$\frac{5}{4}$`, R`$\frac{7}{5}$`, R`$\frac{6}{5}$`], c:2, sol:R`$dy=2xdx \Rightarrow \int_0^1 (3x^2+2x^4)dx = \frac{7}{5}$.`, casio:R`Bấm $\int_0^1 ((X^2+2X^2) + X\cdot X^2\cdot 2X)\,dX = \frac{7}{5}$.` },
+        { q:R`Tính $I = \int_{BA} (2x-y)dx + x\,dy$ theo $y=x+1$ đi từ $B(2;3)$ đến $A(0;1)$.`, opts:[R`$2$`, R`$-2$`, R`$6$`, R`$-6$`], c:1, sol:R`$dy=dx$, cận đi từ $x_B=2$ đến $x_A=0$: $\int_2^0 (2x-(x+1)+x)dx = \int_2^0 (2x-1)dx = -2$.`, casio:R`<strong>Cấm đảo cận!</strong> Bấm đúng $\int_2^0 ((2X-(X+1)) + X\times 1)\,dX = -2$.` },
+        { q:R`Tính $I = \int_{AB} y\,dx + x\,dy$ theo đoạn thẳng từ $A(1;2)$ đến $B(3;4)$.`, opts:[R`$10$`, R`$-10$`, R`$12$`, R`$8$`], c:0, sol:R`$y=x+1, dy=dx \Rightarrow \int_1^3 (2x+1)dx = 10$.`, casio:R`Bấm $\int_1^3 ((X+1) + X\times 1)\,dX = 10$.` }
+      ].forEach(t => add(4, 'TP Đường loại 2', { q: t.q, opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio }));
+
+      // 4B3: 5 câu Công thức Green
+      [
+        { q:R`Tính $I = \oint_C xy\,dx + (x^2+y)dy$, $C$ là biên dương HCN $D=[0;2]\times[0;1]$.`, opts:[R`$-2$`, R`$1$`, R`$2$`, R`$4$`], c:2, sol:R`$Q'_x-P'_y = 2x-x = x \Rightarrow \int_0^2 dx \int_0^1 x\,dy = 2$.`, casio:R`Nhẩm $Q'_x-P'_y=x$, bấm $\int_0^2 X\cdot 1\,dX = 2$.` },
+        { q:R`Tính $I = \oint_C (x^2-y^2)dx + 2xy\,dy$, $C$ là biên dương tam giác $OAB$: $O(0;0), A(1;0), B(1;1)$.`, opts:[R`$-\frac{2}{3}$`, R`$\frac{2}{3}$`, R`$0$`, R`$\frac{4}{3}$`], c:1, sol:R`$Q'_x-P'_y = 2y-(-2y)=4y \Rightarrow \int_0^1 dx \int_0^x 4y\,dy = \frac{2}{3}$.`, casio:R`Lớp trong $\int_0^x 4y\,dy = 2x^2$, bấm $\int_0^1 2X^2\,dX = \frac{2}{3}$.` },
+        { q:R`Tính $I = \oint_C 2y\,dx + x\,dy$, $C$ là biên dương $D=[0;1]\times[0;2]$.`, opts:[R`$1$`, R`$-2$`, R`$-1$`, R`$2$`], c:1, sol:R`$Q'_x-P'_y = 1-2 = -1 \Rightarrow I = -1\times S_D = -2$.`, casio:R`Hằng số $k=-1$ nhân diện tích HCN $1\times 2 = -2$ trong 3 giây!` },
+        { q:R`Tính $I = \oint_C (-y)dx + 3x\,dy$, $C$ là biên dương đường tròn $x^2+y^2=4$.`, opts:[R`$16\pi$`, R`$8\pi$`, R`$4\pi$`, R`$-16\pi$`], c:0, sol:R`$Q'_x-P'_y = 3-(-1) = 4 \Rightarrow I = 4\times \pi R^2 = 4\times 4\pi = 16\pi$.`, casio:R`Hằng số $k=4$ nhân diện tích hình tròn $\pi\cdot 2^2 = 16\pi$.` },
+        { q:R`Tính $I = \oint_C 3y\,dx + 5x\,dy$, $C$ là biên dương tam giác $O(0;0), A(2;0), B(0;3)$.`, opts:[R`$6$`, R`$12$`, R`$-6$`, R`$3$`], c:0, sol:R`$Q'_x-P'_y = 5-3 = 2$. Diện tích tam giác vuông $= \frac{1}{2}\cdot 2\cdot 3 = 3 \Rightarrow I = 2\times 3 = 6$.`, casio:R`Hằng số $k=2$ nhân diện tích tam giác $3 = 6$.` }
+      ].forEach(t => add(4, 'Công thức Green', { q: t.q, opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio }));
+
+      // ======================= PHẦN 5: 30 CÂU =======================
+      // 5A: 6 chùm × 2 câu = 12 câu Sn & S
+      const addP5Group = (gId, gTitle, ctx, q1, q2) => {
+        [q1, q2].forEach((item, idx) => {
+          add(5, 'Tổng riêng & Tổng chuỗi', {
+            groupId: gId, groupTitle: `${gTitle} (${idx+1}/2)`, groupContext: ctx,
+            q: item.q, opts: item.opts, correct: item.c, sol: item.sol, casio: item.casio
+          });
+        });
+      };
+
+      addP5Group('p5-g1', 'Tổng chuỗi', R`Cho chuỗi $\sum_{n=1}^{+\infty} \frac{1}{(4n-3)(4n+1)}$, tổng riêng thứ $n$ là $S_n$.`,
+        { q:R`Tổng riêng $S_n$ là:`, opts:[R`$1-\frac{1}{4n+1}$`, R`$\frac{1}{4}(1-\frac{1}{4n+1})$`, R`$\frac{3}{4}(1-\frac{1}{4n+1})$`, R`$\frac{5}{4}[1-\frac{1}{(4n-3)(4n+1)}]$`], c:1, sol:R`Tách $\frac{1}{4}(\frac{1}{4n-3}-\frac{1}{4n+1}) \Rightarrow S_n = \frac{1}{4}(1-\frac{1}{4n+1})$.`, casio:R`Thay $n=1 \Rightarrow S_1 = \frac{1}{5}$. Chỉ B khớp $\frac{1}{4}(1-\frac{1}{5}) = \frac{1}{5}$.` },
+        { q:R`Tổng $S$ của chuỗi là:`, opts:[R`$\frac{3}{4}$`, R`$1$`, R`$\frac{5}{4}$`, R`$\frac{1}{4}$`], c:3, sol:R`$\lim S_n = \frac{1}{4}$.`, casio:R`<code>CALC X=1000</code> vào B ra $0.25 = \frac{1}{4}$.` }
+      );
+      addP5Group('p5-g2', 'Tổng chuỗi', R`Cho chuỗi $\sum_{n=1}^{+\infty} \frac{1}{n(n+1)}$, tổng riêng thứ $n$ là $S_n$.`,
+        { q:R`Tổng riêng $S_n$ là:`, opts:[R`$\frac{1}{2}(1-\frac{1}{n+1})$`, R`$1-\frac{1}{n+1}$`, R`$\frac{1}{2}(1-\frac{1}{n(n+1)})$`, R`$1+\frac{1}{n+1}$`], c:1, sol:R`$\frac{1}{n}-\frac{1}{n+1} \Rightarrow S_n = 1-\frac{1}{n+1}$.`, casio:R`Thay $n=1 \Rightarrow S_1 = \frac{1}{2}$, chỉ B khớp.` },
+        { q:R`Tổng $S$ của chuỗi là:`, opts:[R`$+\infty$`, R`$\frac{2}{3}$`, R`$1$`, R`$\frac{1}{2}$`], c:2, sol:R`$\lim (1-\frac{1}{n+1}) = 1$.`, casio:R`<code>CALC X=1000</code> vào B ra $0.999 \to 1$.` }
+      );
+      addP5Group('p5-g3', 'Tổng chuỗi', R`Cho chuỗi $\sum_{n=1}^{+\infty} \frac{1}{(3n-2)(3n+1)}$, tổng riêng thứ $n$ là $S_n$.`,
+        { q:R`Tổng riêng $S_n$ là:`, opts:[R`$1-\frac{1}{3n+1}$`, R`$\frac{2}{3}(1-\frac{1}{3n+1})$`, R`$\frac{1}{3}(1-\frac{1}{3n+1})$`, R`$\frac{1}{4}(1-\frac{1}{3n+1})$`], c:2, sol:R`Khoảng cách $3 \Rightarrow S_n = \frac{1}{3}(1-\frac{1}{3n+1})$.`, casio:R`Thay $n=1 \Rightarrow S_1 = \frac{1}{4}$, chỉ C khớp.` },
+        { q:R`Tổng $S$ của chuỗi là:`, opts:[R`$\frac{2}{3}$`, R`$+\infty$`, R`$\frac{1}{3}$`, R`$1$`], c:2, sol:R`$\lim S_n = \frac{1}{3}$.`, casio:R`<code>CALC X=1000</code> vào C ra $0.333 \to \frac{1}{3}$.` }
+      );
+      addP5Group('p5-g4', 'Tổng chuỗi', R`Cho chuỗi $\sum_{n=1}^{+\infty} \left(\frac{2}{5}\right)^n$, tổng riêng thứ $n$ là $S_n$.`,
+        { q:R`Tổng riêng $S_n$ là:`, opts:[R`$\frac{2}{3}[1-(\frac{2}{5})^n]$`, R`$\frac{5}{3}[1-(\frac{2}{5})^n]$`, R`$1-(\frac{2}{5})^n$`, R`$\frac{2}{5}[1-(\frac{2}{5})^n]$`], c:0, sol:R`CSN $u_1=q=\frac{2}{5} \Rightarrow S_n = \frac{2}{3}[1-(\frac{2}{5})^n]$.`, casio:R`Thay $n=1 \Rightarrow S_1 = \frac{2}{5}$, chỉ A khớp.` },
+        { q:R`Tổng $S$ của chuỗi là:`, opts:[R`$\frac{5}{3}$`, R`$1$`, R`$\frac{2}{3}$`, R`$\frac{2}{5}$`], c:2, sol:R`$\lim S_n = \frac{2}{3}$.`, casio:R`<code>CALC X=30</code> vào A ra $0.6667 = \frac{2}{3}$.` }
+      );
+      addP5Group('p5-g5', 'Tổng chuỗi', R`Cho chuỗi $\sum_{n=1}^{+\infty} \left(\frac{2}{3}\right)^n$, tổng riêng thứ $n$ là $S_n$.`,
+        { q:R`Tổng riêng $S_n$ là:`, opts:[R`$1-\frac{2}{3^n}$`, R`$2[1-(\frac{2}{3})^n]$`, R`$1-(\frac{2}{3})^n$`, R`$3[1-(\frac{2}{3})^n]$`], c:1, sol:R`CSN $u_1=q=\frac{2}{3} \Rightarrow S_n = 2[1-(\frac{2}{3})^n]$.`, casio:R`Thay $n=1 \Rightarrow S_1 = \frac{2}{3}$, chỉ B khớp.` },
+        { q:R`Tổng $S$ của chuỗi là:`, opts:[R`$3$`, R`$\frac{2}{3}$`, R`$1$`, R`$2$`], c:3, sol:R`$\lim S_n = 2$.`, casio:R`<code>CALC X=30</code> vào B ra $2$.` }
+      );
+      addP5Group('p5-g6', 'Tổng chuỗi', R`Cho chuỗi $\sum_{n=1}^{+\infty} \left(\frac{4}{3}\right)^n$, tổng riêng thứ $n$ là $S_n$.`,
+        { q:R`Tổng riêng $S_n$ là:`, opts:[R`$4[(\frac{4}{3})^n-1]$`, R`$4[1-(\frac{4}{3})^n]$`, R`$\frac{1}{4}[(\frac{4}{3})^n-1]$`, R`$\frac{1}{3}[(\frac{4}{3})^n-1]$`], c:0, sol:R`CSN $u_1=q=\frac{4}{3} \Rightarrow S_n = 4[(\frac{4}{3})^n-1]$.`, casio:R`Thay $n=1 \Rightarrow S_1 = \frac{4}{3}$, chỉ A khớp.` },
+        { q:R`Tổng $S$ của chuỗi là:`, opts:[R`$\frac{1}{4}$`, R`$3$`, R`$+\infty$`, R`$4$`], c:2, sol:R`Vì $q=\frac{4}{3}>1 \Rightarrow S = +\infty$.`, casio:R`<code>CALC X=30</code> vào A vọt lên $>22000 \Rightarrow +\infty$.` }
+      );
+
+      // 5B: 8 câu So sánh & Điều kiện cần
+      [
+        { q:R`Bằng cách so sánh với $\sum \frac{1}{n^\alpha}$, khẳng định nào đúng?`, opts:[R`$\sum \frac{n+1}{n^2+3}$ hội tụ`, R`$\sum \frac{n+1}{n^3+3n}$ phân kỳ`, R`$\sum \frac{n+1}{n(\sqrt{n^3}+2)}$ hội tụ`, R`$\sum \frac{2n+1}{n^2\sqrt{n}+1}$ phân kỳ`], c:2, sol:R`C có $\alpha = 3/2 > 1$ (HT).`, casio:R`Đo $\alpha = \log(u(10^4)/u(10^5))$: C ra $1.5 > 1 \Rightarrow$ HT.` },
+        { q:R`Bằng cách so sánh với $\sum \frac{1}{n^\alpha}$, khẳng định nào đúng?`, opts:[R`$\sum \frac{n+1}{n^2+\ln n}$ hội tụ`, R`$\sum \frac{n^2+1}{n^3+\ln n}$ phân kỳ`, R`$\sum \frac{n+1}{n(\sqrt{n^3}+5)}$ phân kỳ`, R`$\sum \frac{n+2}{n^3+1}$ phân kỳ`], c:1, sol:R`B có $\alpha = 1 \le 1$ (PK).`, casio:R`Bỏ $\ln n$: B có hiệu bậc $3-2=1 \le 1 \Rightarrow$ PK.` },
+        { q:R`Xét $S_1 = \sum \frac{1}{(3n-1)^2}$ và $S_2 = \sum \frac{\sqrt[3]{n}}{(n+1)\sqrt{n}}$. Khẳng định đúng:`, opts:[R`$S_1$ HT, $S_2$ PK`, R`$S_1$ PK, $S_2$ HT`, R`$S_1, S_2$ cùng hội tụ`, R`$S_1, S_2$ cùng phân kỳ`], c:2, sol:R`$S_1$ ($\alpha=2>1$) HT; $S_2$ ($\alpha=7/6>1$) HT.`, casio:R`Đo $\log(A\div B)$ cho $S_2$ ra $1.167 > 1 \Rightarrow$ cùng HT.` },
+        { q:R`Xét $S_1 = \sum \frac{1}{(3n-2)(3n+1)}$ và $S_2 = \sum \frac{n^2}{2n^2+1}$. Khẳng định đúng:`, opts:[R`$S_1$ hội tụ, $S_2$ phân kỳ`, R`$S_1$ PK, $S_2$ HT`, R`Cùng HT`, R`Cùng PK`], c:0, sol:R`$S_1$ ($\alpha=2$) HT; $S_2$ có $\lim u_n = \frac{1}{2}\ne 0 \Rightarrow$ PK.`, casio:R`Bước 0: $S_2$ bấm $X=1000$ ra $0.5 \ne 0 \Rightarrow$ PK ngay.` },
+        { q:R`Chuỗi $\sum_{n=1}^{+\infty} \frac{n^3+2n^2+1}{(n+2)n^\beta}$ hội tụ khi và chỉ khi:`, opts:[R`$\beta \le 3$`, R`$\beta > 2$`, R`$\beta > 3$`, R`$\beta \ge 3$`], c:2, sol:R`$\alpha = \beta+1-3 = \beta-2 > 1 \iff \beta > 3$.`, casio:R`Nhập <code>X*u(X)</code>, <code>CALC X=10^4</code> với $\beta=3$ ra $1$, $\beta=4$ tụt về $10^{-4} \Rightarrow \beta > 3$.` },
+        { q:R`Chuỗi $\sum_{n=1}^{+\infty} \frac{n^3+3}{(n+1)(n^\alpha+1)}$ hội tụ khi và chỉ khi:`, opts:[R`$\alpha > 1$`, R`$\alpha \ge 2$`, R`$\alpha > 3$`, R`Luôn phân kỳ`], c:2, sol:R`$\alpha + 1 - 3 > 1 \iff \alpha > 3$.`, casio:R`Hiệu bậc $(\alpha+1)-3 > 1 \iff \alpha > 3$.` },
+        { q:R`Xét $S_1 = \sum \frac{1}{n\sqrt[3]{n}-\sqrt{n}}$ và $S_2 = \sum \frac{\sqrt[3]{n}}{(2n-1)(5\sqrt[3]{n}-1)}$. Khẳng định đúng:`, opts:[R`$S_1$ hội tụ, $S_2$ phân kỳ`, R`Cùng HT`, R`$S_1$ PK, $S_2$ HT`, R`Cùng PK`], c:0, sol:R`$S_1$ ($\alpha=4/3$) HT; $S_2$ ($\alpha=1$) PK.`, casio:R`Đo $\log(A\div B)$: $S_1$ ra $1.33$ (HT), $S_2$ ra $1.00$ (PK).` },
+        { q:R`Chuỗi $\sum_{n=1}^{+\infty} \frac{n^2 + 1}{n^\alpha + 5}$ hội tụ khi và chỉ khi:`, opts:[R`$\alpha > 3$`, R`$\alpha > 2$`, R`$\alpha \ge 3$`, R`$\alpha > 4$`], c:0, sol:R`$\alpha - 2 > 1 \iff \alpha > 3$.`, casio:R`Hiệu bậc $\alpha - 2 > 1 \iff \alpha > 3$.` }
+      ].forEach(t => add(5, 'So sánh & ĐK cần', { q: t.q, opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio }));
+
+      // 5C: 5 câu D'Alembert
+      [
+        { q:R`Xét $S_1 = \sum \frac{3^n n!}{n^n}$ và $S_2 = \sum \frac{n^2}{2^n}$. Khẳng định đúng:`, opts:[R`$S_1$ HT, $S_2$ PK`, R`$S_1$ phân kỳ, $S_2$ hội tụ`, R`Cùng HT`, R`Cùng PK`], c:1, sol:R`$S_1$: $L=\frac{3}{e}>1$ (PK); $S_2$: $L=\frac{1}{2}<1$ (HT).`, casio:R`Bấm $u(X+1)/u(X)$ tại $X=20, 30$: $S_1 \to 1.12 > 1$ (PK); $S_2 \to 0.5 < 1$ (HT).` },
+        { q:R`Xét $S = \sum \frac{5n-1}{(\sqrt{3})^n}$ bằng D'Alembert, ta có:`, opts:[R`$\frac{u_{n+1}}{u_n}=\frac{1}{\sqrt{3}}\frac{5n-1}{5n-6} \to D<1 \Rightarrow$ HT`, R`$\frac{u_{n+1}}{u_n}=\frac{1}{\sqrt{3}}\frac{5n+4}{5n-1} \to D<1 \Rightarrow$ PK`, R`$\frac{u_{n+1}}{u_n}=\frac{1}{\sqrt{3}}\frac{5n-1}{5n-6} \to D<1 \Rightarrow$ PK`, R`$\frac{u_{n+1}}{u_n}=\frac{1}{\sqrt{3}}\frac{5n+4}{5n-1} \to D<1 \Rightarrow$ HT`], c:3, sol:R`$u_{n+1}$ có tử $5(n+1)-1 = 5n+4$, $D=\frac{1}{\sqrt{3}}<1 \Rightarrow$ HT.`, casio:R`$D<1$ phải là HT (loại B, C). Thử $n=2$ vào $u_3/u_2$ khớp D.` },
+        { q:R`Cho chuỗi $\sum_{n=1}^{+\infty} \frac{(p^2+3)n^2+5}{2^n}$. Mệnh đề đúng:`, opts:[R`$|p|>\sqrt{3}$ thì PK`, R`Hội tụ với mọi $p$`, R`PK với mọi $|p|>1$`, R`HT $\iff |p|<2$`], c:1, sol:R`D'Alembert ra $L = \frac{1}{2} < 1$ với mọi $p$.`, casio:R`$2^n$ ở mẫu đè bẹp đa thức bất kể $p$ bằng mấy $\Rightarrow$ B.` },
+        { q:R`Chuỗi $\sum_{n=1}^{+\infty} \frac{(p-1)n^3+n^2+1}{n!}$ hội tụ khi và chỉ khi:`, opts:[R`$p < -2$`, R`$p<-2 \lor p>2$`, R`$p > 2$`, R`$p \in \mathbb{R}$`], c:3, sol:R`D'Alembert ra $L = 0 < 1$ với mọi $p$.`, casio:R`$n!$ ở mẫu mạnh hơn đa thức $n^3 \Rightarrow$ hội tụ với mọi $p$.` },
+        { q:R`Xét $S_1 = \sum \frac{e^n n!}{n^n}$ và $S_2 = \sum \frac{2^n}{n!}$. Khẳng định đúng:`, opts:[R`$S_1$ phân kỳ, $S_2$ hội tụ`, R`$S_1$ HT, $S_2$ PK`, R`Cùng HT`, R`Cùng PK`], c:0, sol:R`$S_1$ là ngoại lệ phân kỳ ($u_n \to +\infty$); $S_2$ có $L = 0 < 1$ (HT).`, casio:R`Nhớ ngoại lệ $\sum \frac{e^n n!}{n^n}$ <strong>PHÂN KỲ</strong> (bấm $u(20) \approx 11.2 \ne 0$).` }
+      ].forEach(t => add(5, "Tiêu chuẩn D'Alembert", { q: t.q, opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio }));
+
+      // 5D: 5 câu Cauchy
+      [
+        { q:R`Xét $S_1 = \sum \left(\frac{n}{n+1}\right)^{n^2}$ và $S_2 = \sum \left(\frac{3n+1}{2n+5}\right)^n$. Khẳng định đúng:`, opts:[R`$S_1$ hội tụ, $S_2$ phân kỳ`, R`$S_1$ PK, $S_2$ HT`, R`Cùng HT`, R`Cùng PK`], c:0, sol:R`$S_1$: $L=\frac{1}{e}<1$ (HT); $S_2$: $L=\frac{3}{2}>1$ (PK).`, casio:R`Lột 1 lớp mũ $n$: $S_1$ bấm $(X/(X+1))^X$ tại $X=100$ ra $0.369 < 1$ (HT); $S_2$ ra $1.5 > 1$ (PK).` },
+        { q:R`Xét $S_1 = \sum \left(\frac{2n^2+2n+1}{5n^2+2n+1}\right)^n$ và $S_2 = \sum \left(\frac{n+2}{n+1}\right)^{n^2}$. Khẳng định đúng:`, opts:[R`$S_1$ hội tụ, $S_2$ phân kỳ`, R`$S_1$ PK, $S_2$ HT`, R`Cùng HT`, R`Cùng PK`], c:0, sol:R`$S_1$: $L=\frac{2}{5}<1$ (HT); $S_2$: $L=e>1$ (PK).`, casio:R`Lột 1 lớp mũ $n$: $S_1 \to 0.4 < 1$ (HT); $S_2$ bấm $((X+2)/(X+1))^X$ tại $X=100$ ra $2.705 > 1$ (PK).` },
+        { q:R`Chuỗi $\sum_{n=1}^{+\infty} \left(\frac{2n+1}{3n+4}\right)^n$:`, opts:[R`Hội tụ`, R`Phân kỳ`, R`Chưa kết luận được`, R`Tổng bằng $\frac{2}{3}$`], c:0, sol:R`Cauchy: $L = \frac{2}{3} < 1 \Rightarrow$ Hội tụ.`, casio:R`Bỏ mũ $n$, <code>CALC X=10^4</code> ra $0.666 < 1 \Rightarrow$ Hội tụ.` },
+        { q:R`Chuỗi $\sum_{n=1}^{+\infty} \left(1 - \frac{2}{n}\right)^{n^2}$:`, opts:[R`Hội tụ`, R`Phân kỳ`, R`Tổng bằng $e^{-2}$`, R`Chưa kết luận được`], c:0, sol:R`Cauchy: $L = \lim (1 - \frac{2}{n})^n = e^{-2} \approx 0.135 < 1 \Rightarrow$ Hội tụ.`, casio:R`Lột 1 lớp mũ $n$: bấm $(1 - 2/X)^X$ tại $X=100$ ra $0.1326 < 1 \Rightarrow$ Hội tụ.` },
+        { q:R`Chuỗi $\sum_{n=1}^{+\infty} \left(\frac{4n-1}{3n+2}\right)^{2n}$:`, opts:[R`Phân kỳ`, R`Hội tụ`, R`Chưa kết luận được`, R`Tổng bằng $\frac{16}{9}$`], c:0, sol:R`Cauchy: $L = (\frac{4}{3})^2 = \frac{16}{9} > 1 \Rightarrow$ Phân kỳ.`, casio:R`Lột mũ $n$ còn $(\frac{4X-1}{3X+2})^2$, <code>CALC X=10^4</code> ra $1.777 > 1 \Rightarrow$ Phân kỳ.` }
+      ].forEach(t => add(5, 'Tiêu chuẩn Cauchy', { q: t.q, opts: t.opts, correct: t.c, sol: t.sol, casio: t.casio }));
+
+      return bank;
+    }
+
+    const QUESTION_BANK = buildQuestionBank();
+
+    // =========================================================================
+    // 3. STATE & LOCALSTORAGE
+    // =========================================================================
+    const STORE_KEY = 'tcc1_iuh_master_v1';
+    let state = {
+      activeTab: 'theory',
+      theoryPart: 0,
+      practicePart: 1,
+      practiceSubtopic: 'ALL',
+      practiceStatus: 'ALL', // ALL | UNDONE | WRONG | BOOKMARK
+      peekAll: false,
+      answers: {},     // { [qId]: optIdx }
+      bookmarks: [],   // [qId]
+      bestScore: null
+    };
+
+    let exam = {
+      active: false,
+      submitted: false,
+      questions: [],
+      answers: {},
+      flags: {},
+      idx: 0,
+      timeLeft: 3600,
+      timerId: null,
+      reviewFilter: 'all' // all | wrong
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p.answers) state.answers = p.answers;
+          if (Array.isArray(p.bookmarks)) state.bookmarks = p.bookmarks;
+          if (typeof p.bestScore === 'number') state.bestScore = p.bestScore;
+          if (p.theme === 'dark') document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+      updateHeader();
+      updateThemeIcon();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          answers: state.answers,
+          bookmarks: state.bookmarks,
+          bestScore: state.bestScore,
+          theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+        }));
+      } catch (e) {}
+      updateHeader();
+    }
+
+    function updateHeader() {
+      const correctTotal = QUESTION_BANK.filter(q => state.answers[q.id] === q.correct).length;
+      document.getElementById('hdr-solved').textContent = `${correctTotal}/${QUESTION_BANK.length}`;
+      const bestStr = state.bestScore !== null ? state.bestScore.toFixed(2) : '--';
+      document.getElementById('hdr-best').textContent = bestStr;
+      const exBest = document.getElementById('exam-best-label');
+      if (exBest) exBest.textContent = state.bestScore !== null ? `${state.bestScore.toFixed(2)} / 10` : 'Chưa thi';
+    }
+
+    // =========================================================================
+    // 4. KATEX, THEME, MODAL & TOAST
+    // =========================================================================
+    function renderMath(el) {
+      if (typeof renderMathInElement === 'function' && el) {
+        try {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      updateThemeIcon();
+      saveState();
+    }
+
+    function updateThemeIcon() {
+      document.getElementById('theme-icon').textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function openModal(action) {
+      const title = document.getElementById('modal-title');
+      const desc = document.getElementById('modal-desc');
+      const okBtn = document.getElementById('modal-ok-btn');
+
+      if (action === 'resetPart') {
+        title.textContent = `Làm lại Phần ${state.practicePart}?`;
+        desc.textContent = 'Toàn bộ lựa chọn của 30 câu trong phần này sẽ được xóa để bạn luyện lại từ đầu.';
+        okBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 transition-colors';
+        okBtn.textContent = 'Xóa & Làm lại';
+        okBtn.onclick = () => {
+          closeModal();
+          QUESTION_BANK.filter(q => q.part === state.practicePart).forEach(q => delete state.answers[q.id]);
+          saveState();
+          renderPractice();
+          showToast(`Đã làm mới 30 câu Phần ${state.practicePart}!`);
+        };
+      } else if (action === 'submitExam') {
+        const done = Object.keys(exam.answers).length;
+        title.textContent = 'Nộp bài thi thử?';
+        desc.textContent = done < 25
+          ? `Bạn mới làm ${done}/25 câu (còn ${25 - done} câu chưa chọn). Chắc chắn nộp bài ngay?`
+          : 'Bạn đã hoàn thành đủ 25/25 câu. Nộp bài để xem điểm và lời giải chi tiết nhé!';
+        okBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors';
+        okBtn.textContent = 'Nộp bài ngay';
+        okBtn.onclick = () => { closeModal(); submitExam(); };
+      }
+
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['theory', 'practice', 'exam'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`nav-${t}`);
+        btn.className = t === tab
+          ? 'flex-1 md:flex-none px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs transition-all whitespace-nowrap'
+          : 'flex-1 md:flex-none px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all whitespace-nowrap';
+      });
+      if (tab === 'theory') renderTheory();
+      if (tab === 'practice') renderPractice();
+      if (tab === 'exam' && exam.active) renderExamQuestion();
+    }
+
+    // =========================================================================
+    // 5. TAB 1: RENDER ÔN TẬP TỔNG HỢP
+    // =========================================================================
+    function selectTheoryPart(id) {
+      state.theoryPart = id;
+      renderTheory();
+    }
+
+    function renderTheory() {
+      const chips = document.getElementById('theory-chips');
+      chips.innerHTML = THEORY_SECTIONS.map(s => {
+        const active = s.id === state.theoryPart;
+        return `<button onclick="selectTheoryPart(${s.id})" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all whitespace-nowrap ${
+          active ? 'bg-blue-600 text-white border-blue-600 shadow-xs' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-blue-400'
+        }">${s.short}: ${s.title}</button>`;
+      }).join('');
+
+      const body = document.getElementById('theory-body');
+      const cards = THEORY_CARDS[state.theoryPart] || [];
+      body.innerHTML = cards.map(c => `
+        <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${c.title}</h3>
+            ${state.theoryPart > 0 ? `<button onclick="jumpPractice(${state.theoryPart})" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap">Luyện Phần ${state.theoryPart} →</button>` : ''}
+          </div>
+          <div class="p-4 sm:p-5 space-y-3 text-xs sm:text-sm leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">📘 Công thức &amp; Bản chất</div>
+              <div class="text-slate-700 dark:text-slate-200">${c.formula}</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border-2 border-amber-300/80 dark:border-amber-500/40">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">🧮 Mẹo bấm Casio / Tà Đạo</div>
+              <div class="text-slate-800 dark:text-slate-200">${c.casio}</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-rose-50/75 dark:bg-rose-950/25 border border-rose-200/80 dark:border-rose-900/60">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-400 mb-1">☠️ Bẫy &amp; Lỗi khiến máy chết đứng</div>
+              <div class="text-slate-700 dark:text-slate-200">${c.trap}</div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      renderMath(body);
+    }
+
+    function jumpPractice(part) {
+      state.practicePart = part;
+      state.practiceSubtopic = 'ALL';
+      state.practiceStatus = 'ALL';
+      switchTab('practice');
+    }
+
+    // =========================================================================
+    // 6. TAB 2: LUYỆN TẬP 150 CÂU (5 PHẦN × 30 CÂU)
+    // =========================================================================
+    function setPracticePart(p) { state.practicePart = p; state.practiceSubtopic = 'ALL'; renderPractice(); }
+    function setPracticeSubtopic(s) { state.practiceSubtopic = s; renderPractice(); }
+    function setPracticeStatus(st) { state.practiceStatus = st; renderPractice(); }
+    function togglePeekAll() { state.peekAll = !state.peekAll; renderPractice(); }
+
+    function answerPractice(qId, optIdx) {
+      if (state.answers[qId] !== undefined) return;
+      state.answers[qId] = optIdx;
+      saveState();
+      renderPractice();
+    }
+
+    function retrySingleQuestion(qId) {
+      delete state.answers[qId];
+      saveState();
+      renderPractice();
+    }
+
+    function toggleBookmark(qId) {
+      const i = state.bookmarks.indexOf(qId);
+      if (i >= 0) state.bookmarks.splice(i, 1);
+      else state.bookmarks.push(qId);
+      saveState();
+      renderPractice();
+    }
+
+    function scrollToPracticeCard(qId) {
+      const el = document.getElementById(`pcard-${qId}`);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+    }
+
+    function renderPractice() {
+      const partNames = ['', 'Đạo hàm & Taylor', 'PTVP & TPSR', 'Cực trị 2 biến', 'Bội 2 & Đường', 'Chuỗi số dương'];
+
+      // 1. 5 Part Tabs
+      const tabsEl = document.getElementById('practice-part-tabs');
+      tabsEl.innerHTML = [1,2,3,4,5].map(p => {
+        const pQs = QUESTION_BANK.filter(q => q.part === p);
+        const done = pQs.filter(q => state.answers[q.id] !== undefined).length;
+        const ok = pQs.filter(q => state.answers[q.id] === q.correct).length;
+        const active = state.practicePart === p;
+        return `
+          <button onclick="setPracticePart(${p})" class="p-3 rounded-xl border text-left transition-all ${
+            active ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-800 hover:border-blue-400'
+          }">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span>Phần ${p}</span>
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">${done}/30</span>
+            </div>
+            <div class="text-[11px] mt-0.5 truncate ${active ? 'text-blue-100' : 'text-slate-500 dark:text-slate-400'}">${partNames[p]}</div>
+            <div class="text-[10px] mt-1 font-semibold ${active ? 'text-emerald-200' : 'text-emerald-600 dark:text-emerald-400'}">✓ Đúng ${ok} câu</div>
+          </button>
+        `;
+      }).join('');
+
+      const partQs = QUESTION_BANK.filter(q => q.part === state.practicePart);
+
+      // 2. Subtopic chips
+      const subs = [...new Set(partQs.map(q => q.subtopic))];
+      document.getElementById('practice-subtopic-chips').innerHTML = [
+        `<button onclick="setPracticeSubtopic('ALL')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${state.practiceSubtopic === 'ALL' ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-transparent' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">Tất cả dạng (30)</button>`,
+        ...subs.map(s => {
+          const safe = s.replace(/'/g, "\\'");
+          const cnt = partQs.filter(q => q.subtopic === s).length;
+          return `<button onclick="setPracticeSubtopic('${safe}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${state.practiceSubtopic === s ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-transparent' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${s} (${cnt})</button>`;
+        })
+      ].join('');
+
+      // 3. Status chips & Peek button
+      const statuses = [
+        { id: 'ALL', label: 'Tất cả' },
+        { id: 'UNDONE', label: 'Chưa làm' },
+        { id: 'WRONG', label: 'Làm sai' },
+        { id: 'BOOKMARK', label: '⭐ Đánh dấu' }
+      ];
+      document.getElementById('practice-status-chips').innerHTML = statuses.map(st => `
+        <button onclick="setPracticeStatus('${st.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
+          state.practiceStatus === st.id ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+        }">${st.label}</button>
+      `).join('');
+
+      const peekBtn = document.getElementById('btn-peek-all');
+      peekBtn.className = state.peekAll
+        ? 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-amber-50 dark:bg-amber-500/20 border-amber-400 text-amber-800 dark:text-amber-300 transition-colors'
+        : 'px-3 py-1.5 rounded-xl text-xs font-semibold border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-blue-400 transition-colors';
+      peekBtn.textContent = state.peekAll ? '🙈 Đang hiện tất cả lời giải' : '👁️ Hiện tất cả lời giải';
+
+      // 4. Filter questions
+      const filtered = partQs.filter(q => {
+        if (state.practiceSubtopic !== 'ALL' && q.subtopic !== state.practiceSubtopic) return false;
+        const ans = state.answers[q.id];
+        if (state.practiceStatus === 'UNDONE' && ans !== undefined) return false;
+        if (state.practiceStatus === 'WRONG' && (ans === undefined || ans === q.correct)) return false;
+        if (state.practiceStatus === 'BOOKMARK' && !state.bookmarks.includes(q.id)) return false;
+        return true;
+      });
+
+      // 5. Jump grid (always shows all 30 of this part)
+      const doneCount = partQs.filter(q => state.answers[q.id] !== undefined).length;
+      document.getElementById('practice-grid-stat').textContent = `${doneCount}/30`;
+      document.getElementById('practice-jump-grid').innerHTML = partQs.map((q, i) => {
+        const ans = state.answers[q.id];
+        const isBm = state.bookmarks.includes(q.id);
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-blue-100 dark:hover:bg-blue-900/40';
+        if (ans !== undefined) cls = ans === q.correct ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+        return `<button onclick="scrollToPracticeCard('${q.id}')" class="relative h-8 rounded-lg text-xs font-bold transition-colors ${cls}">${i + 1}${isBm ? '<span class="absolute -top-1 -right-0.5 text-[9px] text-amber-400">★</span>' : ''}</button>`;
+      }).join('');
+
+      // 6. Render Question Cards
+      const listEl = document.getElementById('practice-list');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center text-sm text-slate-500">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      const labels = ['A', 'B', 'C', 'D'];
+      listEl.innerHTML = filtered.map(q => {
+        const numInPart = partQs.indexOf(q) + 1;
+        const chosen = state.answers[q.id];
+        const isAnswered = chosen !== undefined;
+        const isRight = chosen === q.correct;
+        const showSol = isAnswered || state.peekAll;
+        const isBm = state.bookmarks.includes(q.id);
+
+        return `
+          <article id="pcard-${q.id}" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-xs space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-extrabold">Câu ${numInPart}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 text-xs font-semibold">${q.subtopic}</span>
+                ${q.groupId ? `<span class="px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold">🔗 ${q.groupTitle}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${isAnswered ? `<button onclick="retrySingleQuestion('${q.id}')" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">↻ Làm lại</button>` : ''}
+                <button onclick="toggleBookmark('${q.id}')" class="px-2 py-1 rounded-lg text-xs font-semibold border transition-colors ${isBm ? 'bg-amber-50 dark:bg-amber-500/20 border-amber-300 text-amber-700 dark:text-amber-300' : 'border-slate-200 dark:border-slate-700 text-slate-400 hover:border-amber-300'}">${isBm ? '★ Đã lưu' : '☆ Lưu'}</button>
+              </div>
+            </div>
+
+            ${q.groupContext ? `
+              <div class="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/60 text-xs sm:text-sm">
+                <span class="font-extrabold text-blue-700 dark:text-blue-400">Dữ kiện chung:</span> ${q.groupContext}
+              </div>
+            ` : ''}
+
+            <div class="text-sm sm:text-[15px] font-medium leading-relaxed">${q.q}</div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${q.opts.map((opt, idx) => {
+                let cls = 'bg-slate-50/80 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:border-blue-400 cursor-pointer';
+                let bCls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700';
+                if (showSol) {
+                  if (idx === q.correct) {
+                    cls = 'bg-emerald-50 dark:bg-emerald-950/35 border-emerald-500 ring-1 ring-emerald-500/30';
+                    bCls = 'bg-emerald-600 border-emerald-600 text-white';
+                  } else if (isAnswered && idx === chosen) {
+                    cls = 'bg-rose-50 dark:bg-rose-950/35 border-rose-500 ring-1 ring-rose-500/30';
+                    bCls = 'bg-rose-600 border-rose-600 text-white';
+                  } else {
+                    cls = 'bg-slate-50/40 dark:bg-slate-900 border-slate-200/60 dark:border-slate-800 opacity-65';
+                  }
+                }
+                return `
+                  <button onclick="answerPractice('${q.id}', ${idx})" ${isAnswered ? 'disabled' : ''} class="text-left p-3 rounded-xl border transition-all flex items-start gap-2.5 ${cls}">
+                    <span class="w-6 h-6 shrink-0 rounded-lg border flex items-center justify-center text-xs font-bold ${bCls}">${labels[idx]}</span>
+                    <span class="text-sm leading-snug pt-0.5 overflow-x-auto">${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${showSol ? `
+              <div class="pt-2 space-y-2">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-bold text-slate-700 dark:text-slate-200">📘 Lời giải Tự luận</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${isAnswered ? (isRight ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400') : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}">
+                      ${isAnswered ? (isRight ? '✓ Chính xác' : `✗ Sai — Đáp án ${labels[q.correct]}`) : `Đáp án ${labels[q.correct]}`}
+                    </span>
+                  </div>
+                  <div class="text-slate-700 dark:text-slate-300 leading-relaxed">${q.sol}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-300/80 dark:border-amber-500/40 text-xs sm:text-sm">
+                  <span class="font-extrabold text-amber-800 dark:text-amber-300">🧮 Casio / Tà đạo:</span>
+                  <span class="text-slate-800 dark:text-slate-200">${q.casio}</span>
+                </div>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      renderMath(listEl);
+    }
+
+    // =========================================================================
+    // 7. TAB 3: PHÒNG THI THỬ 25 CÂU / 60 PHÚT (MA TRẬN 4 – 5 – 6 – 6 – 4)
+    // =========================================================================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pick(arr, n) { return shuffle(arr).slice(0, n); }
+
+    function generateExam25() {
+      const bySub = (p, sub) => QUESTION_BANK.filter(q => q.part === p && q.subtopic === sub);
+
+      // Phần 1 (4 câu): 2 câu đạo hàm (chọn 2/3 dạng) + 1 Taylor + 1 gần đúng
+      const dTypes = pick(['Hàm ngược', 'Hàm tham số', 'Hàm ẩn'], 2);
+      const p1 = [
+        ...pick(bySub(1, dTypes[0]), 1),
+        ...pick(bySub(1, dTypes[1]), 1),
+        ...pick(bySub(1, 'Khai triển Taylor'), 1),
+        ...pick(bySub(1, 'Tính gần đúng'), 1)
+      ];
+
+      // Phần 2 (5 câu): 1 PTVP + 1 tính TPSR1 + 1 tính TPSR2 + 2 xét hội tụ TPSR
+      const p2 = [
+        ...pick(bySub(2, 'PTVP'), 1),
+        ...pick(bySub(2, 'Tính TPSR loại 1'), 1),
+        ...pick(bySub(2, 'Tính TPSR loại 2'), 1),
+        ...pick(bySub(2, 'Xét hội tụ TPSR'), 2)
+      ];
+
+      // Phần 3 (6 câu): 1 chùm tự do (3 câu) + 1 chùm Lagrange (3 câu)
+      const tdGroupId = pick(['p3-td1','p3-td2','p3-td3','p3-td4','p3-td5'], 1)[0];
+      const lgGroupId = pick(['p3-lg1','p3-lg2','p3-lg3','p3-lg4','p3-lg5'], 1)[0];
+      const p3 = [
+        ...QUESTION_BANK.filter(q => q.groupId === tdGroupId),
+        ...QUESTION_BANK.filter(q => q.groupId === lgGroupId)
+      ];
+
+      // Phần 4 (6 câu): 3 Bội 2 + 3 Đường
+      const p4 = [
+        ...pick(bySub(4, 'Bội 2 — Miền đã biết'), 1),
+        ...pick(bySub(4, 'Bội 2 — Miền chưa biết'), 1),
+        ...pick(bySub(4, 'Đổi thứ tự tích phân'), 1),
+        ...pick(bySub(4, 'TP Đường loại 1'), 1),
+        ...pick(bySub(4, 'TP Đường loại 2'), 1),
+        ...pick(bySub(4, 'Công thức Green'), 1)
+      ];
+
+      // Phần 5 (4 câu): 1 chùm Sn/S (2 câu) + 2 câu xét hội tụ
+      const snGroupId = pick(['p5-g1','p5-g2','p5-g3','p5-g4','p5-g5','p5-g6'], 1)[0];
+      const p5Conv = QUESTION_BANK.filter(q => q.part === 5 && !q.groupId);
+      const p5 = [
+        ...QUESTION_BANK.filter(q => q.groupId === snGroupId),
+        ...pick(p5Conv, 2)
+      ];
+
+      return [...p1, ...p2, ...p3, ...p4, ...p5];
+    }
+
+    function startExam() {
+      clearInterval(exam.timerId);
+      exam.active = true;
+      exam.submitted = false;
+      exam.questions = generateExam25();
+      exam.answers = {};
+      exam.flags = {};
+      exam.idx = 0;
+      exam.timeLeft = 3600;
+      exam.reviewFilter = 'all';
+
+      document.getElementById('exam-start').classList.add('hidden');
+      document.getElementById('exam-workspace').classList.remove('hidden');
+      document.getElementById('exam-result-card').classList.add('hidden');
+      document.getElementById('btn-ex-submit').classList.remove('hidden');
+
+      updateTimerUI();
+      exam.timerId = setInterval(() => {
+        exam.timeLeft--;
+        updateTimerUI();
+        if (exam.timeLeft <= 0) {
+          clearInterval(exam.timerId);
+          submitExam();
+          showToast('Hết 60 phút! Đã tự động nộp bài.');
+        }
+      }, 1000);
+
+      renderExamPalette();
+      renderExamQuestion();
+    }
+
+    function updateTimerUI() {
+      const m = Math.floor(exam.timeLeft / 60);
+      const s = exam.timeLeft % 60;
+      const el = document.getElementById('exam-timer');
+      el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      el.className = exam.timeLeft <= 300 && !exam.submitted
+        ? 'text-2xl font-extrabold font-mono text-rose-600 dark:text-rose-400 mt-0.5'
+        : 'text-2xl font-extrabold font-mono text-blue-600 dark:text-blue-400 mt-0.5';
+    }
+
+    function selectExamOpt(oIdx) {
+      if (exam.submitted) return;
+      exam.answers[exam.idx] = oIdx;
+      renderExamPalette();
+      renderExamQuestion();
+    }
+
+    function toggleExamFlag() {
+      if (exam.submitted) return;
+      if (exam.flags[exam.idx]) delete exam.flags[exam.idx];
+      else exam.flags[exam.idx] = true;
+      renderExamPalette();
+      renderExamQuestion();
+    }
+
+    function moveExam(delta) {
+      const next = exam.idx + delta;
+      if (next >= 0 && next < exam.questions.length) {
+        exam.idx = next;
+        renderExamPalette();
+        renderExamQuestion();
+      }
+    }
+
+    function jumpExam(i) {
+      exam.idx = i;
+      renderExamPalette();
+      renderExamQuestion();
+    }
+
+    function setExamReviewFilter(mode) {
+      exam.reviewFilter = mode;
+      if (mode === 'wrong') {
+        const firstWrong = exam.questions.findIndex((q, i) => exam.answers[i] !== q.correct);
+        if (firstWrong >= 0) exam.idx = firstWrong;
+      }
+      renderExamResultFilterUI();
+      renderExamPalette();
+      renderExamQuestion();
+    }
+
+    function renderExamResultFilterUI() {
+      const wrongCount = exam.questions.filter((q, i) => exam.answers[i] !== q.correct).length;
+      const btnAll = document.getElementById('rev-all');
+      const btnWrong = document.getElementById('rev-wrong');
+      btnAll.textContent = `Tất cả (25)`;
+      btnWrong.textContent = `Chỉ xem câu sai (${wrongCount})`;
+      btnAll.className = exam.reviewFilter === 'all' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+      btnWrong.className = exam.reviewFilter === 'wrong' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+    }
+
+    function renderExamPalette() {
+      document.getElementById('exam-done-count').textContent = `${Object.keys(exam.answers).length} / 25`;
+      document.getElementById('exam-palette').innerHTML = exam.questions.map((q, i) => {
+        const cur = i === exam.idx;
+        const ans = exam.answers[i];
+        const hiddenByFilter = exam.submitted && exam.reviewFilter === 'wrong' && ans === q.correct;
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        if (exam.submitted) {
+          cls = ans === q.correct ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+        } else if (exam.flags[i]) {
+          cls = 'bg-amber-400 text-slate-950';
+        } else if (ans !== undefined) {
+          cls = 'bg-blue-600 text-white';
+        }
+        if (cur) cls += ' ring-2 ring-offset-2 ring-blue-500 dark:ring-offset-slate-900';
+        if (hiddenByFilter) cls += ' opacity-25';
+        return `<button onclick="jumpExam(${i})" class="h-9 rounded-lg text-xs font-bold transition-all ${cls}">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function renderExamQuestion() {
+      const i = exam.idx;
+      const q = exam.questions[i];
+      if (!q) return;
+      const labels = ['A', 'B', 'C', 'D'];
+      const chosen = exam.answers[i];
+      const isRight = chosen === q.correct;
+
+      document.getElementById('btn-ex-prev').disabled = i === 0;
+      document.getElementById('btn-ex-next').disabled = i === exam.questions.length - 1;
+      const flagBtn = document.getElementById('btn-ex-flag');
+      flagBtn.classList.toggle('hidden', exam.submitted);
+      flagBtn.textContent = exam.flags[i] ? '🚩 Bỏ cờ' : '🚩 Cắm cờ';
+
+      const box = document.getElementById('exam-question-box');
+      box.innerHTML = `
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-extrabold">Câu ${i + 1} / 25</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">Phần ${q.part} • ${q.subtopic}</span>
+              ${q.groupId ? `<span class="px-2 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold">🔗 ${q.groupTitle}</span>` : ''}
+            </div>
+            ${exam.submitted ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold ${isRight ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'}">${isRight ? '✓ Đúng (+0.4đ)' : `✗ Sai — Đáp án ${labels[q.correct]}`}</span>` : ''}
+          </div>
+
+          ${q.groupContext ? `
+            <div class="p-3.5 rounded-xl bg-blue-50/75 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/60 text-sm">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-0.5">Dữ kiện chung</div>
+              <div>${q.groupContext}</div>
+            </div>
+          ` : ''}
+
+          <div class="text-base font-medium leading-relaxed">${q.q}</div>
+
+          <div class="space-y-2.5">
+            ${q.opts.map((opt, oIdx) => {
+              let cls = 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 hover:border-blue-400 cursor-pointer';
+              let bCls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700';
+              if (!exam.submitted) {
+                if (chosen === oIdx) {
+                  cls = 'bg-blue-50 dark:bg-blue-950/40 border-blue-500 ring-1 ring-blue-500/40';
+                  bCls = 'bg-blue-600 border-blue-600 text-white';
+                }
+              } else {
+                if (oIdx === q.correct) {
+                  cls = 'bg-emerald-50 dark:bg-emerald-950/35 border-emerald-500 ring-1 ring-emerald-500/40';
+                  bCls = 'bg-emerald-600 border-emerald-600 text-white';
+                } else if (oIdx === chosen) {
+                  cls = 'bg-rose-50 dark:bg-rose-950/35 border-rose-500 ring-1 ring-rose-500/40';
+                  bCls = 'bg-rose-600 border-rose-600 text-white';
+                } else {
+                  cls = 'bg-slate-50/40 dark:bg-slate-900 border-slate-200/50 dark:border-slate-800 opacity-55';
+                }
+              }
+              return `
+                <button onclick="selectExamOpt(${oIdx})" ${exam.submitted ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 ${cls}">
+                  <span class="w-6 h-6 shrink-0 rounded-lg border flex items-center justify-center text-xs font-bold ${bCls}">${labels[oIdx]}</span>
+                  <span class="text-sm leading-snug pt-0.5 overflow-x-auto">${opt}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${exam.submitted ? `
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm">
+                <strong class="text-emerald-600 dark:text-emerald-400">📘 Lời giải Tự luận:</strong> ${q.sol}
+              </div>
+              <div class="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-300/80 dark:border-amber-500/40 text-xs sm:text-sm">
+                <strong class="text-amber-800 dark:text-amber-300">🧮 Hướng dẫn Casio:</strong> ${q.casio}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+      renderMath(box);
+    }
+
+    function submitExam() {
+      clearInterval(exam.timerId);
+      exam.submitted = true;
+
+      let rightTotal = 0;
+      const pStats = { 1:[0,0], 2:[0,0], 3:[0,0], 4:[0,0], 5:[0,0] };
+      exam.questions.forEach((q, i) => {
+        pStats[q.part][1]++;
+        if (exam.answers[i] === q.correct) {
+          rightTotal++;
+          pStats[q.part][0]++;
+        }
+      });
+
+      const score = rightTotal * 0.4;
+      if (state.bestScore === null || score > state.bestScore) state.bestScore = score;
+      saveState();
+
+      const rank = score >= 9 ? 'Xuất sắc 🏆' : score >= 8 ? 'Giỏi 🌟' : score >= 6.5 ? 'Khá 👍' : score >= 5 ? 'Trung bình 📘' : 'Cần ôn thêm 💪';
+      const used = 3600 - exam.timeLeft;
+      document.getElementById('exam-score-num').textContent = score.toFixed(2);
+      document.getElementById('exam-rank-badge').textContent = rank;
+      document.getElementById('exam-result-meta').textContent = `Đúng ${rightTotal}/25 câu • Thời gian làm: ${Math.floor(used/60)} phút ${used%60} giây`;
+      document.getElementById('exam-result-card').classList.remove('hidden');
+      document.getElementById('btn-ex-submit').classList.add('hidden');
+
+      document.getElementById('exam-part-breakdown').innerHTML = [1,2,3,4,5].map(p => {
+        const [ok, tot] = pStats[p];
+        const pct = Math.round((ok / tot) * 100);
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-[11px] font-semibold text-slate-400">Phần ${p}</div>
+            <div class="text-sm font-extrabold mt-0.5 ${pct >= 80 ? 'text-emerald-600 dark:text-emerald-400' : pct >= 50 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400'}">${ok}/${tot} (${pct}%)</div>
+          </div>
+        `;
+      }).join('');
+
+      renderExamResultFilterUI();
+      renderExamPalette();
+      renderExamQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 8. INIT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      switchTab('theory');
+      window.addEventListener('load', () => renderMath(document.body));
+    });
+  </script>
+</body>
+</html>
